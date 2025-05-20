@@ -46,8 +46,7 @@ It merges the accessibility of Python, the modularity of Go, the discipline of R
 
 ## Quick Links
 
-- **Repository**: https://github.com/Bryantad/Sona  
-- **Developer Manual (PDF)**: https://github.com/Bryantad/Sona/blob/main/docs/Sona%20the%20programming%20+%20developer%20manual.pdf  
+- **Repository**: https://github.com/Bryantad/Sona   
 - **Issue Templates**: Bug report & feature request templates under `.github/ISSUE_TEMPLATE/`  
 - **Code of Conduct**: [CODE_OF_CONDUCT.md](https://github.com/Bryantad/Sona/blob/main/CODE_OF_CONDUCT.md)  
 - **Contributing Guide**: [CONTRIBUTING.md](https://github.com/Bryantad/Sona/blob/main/CONTRIBUTING.md)
