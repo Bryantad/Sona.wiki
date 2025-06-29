@@ -1,13 +1,13 @@
-# Sona Programming Language Wiki
+﻿# Sona Programming Language Wiki
 
-Welcome to the official Sona Wiki. Here you’ll find all of the guides, references and examples you need to master Sona and contribute to its growth.
+Welcome to the official Sona Wiki. Here youâ€™ll find all of the guides, references and examples you need to master Sona and contribute to its growth.
 
 ---
 
 ## Overview
 
 Sona is a modern, modular, AI-forward programming language designed to empower developers, creators, and neurodivergent thinkers.  
-It merges the accessibility of Python, the modularity of Go, the discipline of Rust, and the creative freedom of JavaScript—wrapped in a system you own.
+It merges the accessibility of Python, the modularity of Go, the discipline of Rust, and the creative freedom of JavaScriptâ€”wrapped in a system you own.
 
 > If Python taught you to code, Sona will teach you to build legacies.
 
@@ -16,7 +16,7 @@ It merges the accessibility of Python, the modularity of Go, the discipline of R
 ## Wiki Pages
 
 - **Getting Started**  
-  Installation, quickstart, “Hello World” and environment setup.
+  Installation, quickstart, â€œHello Worldâ€ and environment setup.
 
 - **Core Concepts**  
   Syntax overview (`let`, `const`, `func`, control flow), scoping rules, and best practices.
@@ -54,4 +54,44 @@ It merges the accessibility of Python, the modularity of Go, the discipline of R
 ---
 
 Feel free to explore any of the pages above. If something is missing or unclear, please open a new issue or submit a pull request.  
-Together we’ll build a language and community that lasts.  
+Together weâ€™ll build a language and community that lasts.  
+
+## Learning Sona Programming Book
+
+Welcome to the complete **Learning Sona Programming: From First Steps to Mastery** book by Andre, creator of Sona!
+
+### Table of Contents
+- [Table of Contents](Table-of-Contents)
+- [Master Guide](Master-Guide)
+
+### Book Chapters
+
+#### Part I: Welcome to Programming with Sona
+- [Chapter 1: Why I Created Sona](Chapter-01-Why-I-Created-Sona)
+- [Chapter 2: Variables and Data](Chapter-02-Variables-and-Data)
+- [Chapter 3: Logic and Flow Control](Chapter-03-Logic-and-Flow-Control)
+- [Chapter 4: Functions and Modules](Chapter-04-Functions-and-Modules)
+
+#### Part II: Building Real Applications
+- [Chapter 5: Data Structures](Chapter-05-Data-Structures)
+- [Chapter 6: Object Oriented Programming](Chapter-06-Object-Oriented-Programming)
+- [Chapter 7: Working with Files and External Data](Chapter-07-Working-with-Files-and-External-Data)
+- [Chapter 8: Testing and Debugging](Chapter-08-Testing-and-Debugging)
+- [Chapter 9: Building Production Ready Applications](Chapter-09-Building-Production-Ready-Applications)
+
+#### Part III: Advanced Concepts
+- [Chapter 10: Advanced Language Features](Chapter-10-Advanced-Language-Features)
+- [Chapter 11: Integration and Interoperability](Chapter-11-Integration-and-Interoperability)
+- [Chapter 12: Concurrency and Parallel Programming](Chapter-12-Concurrency-and-Parallel-Programming)
+- [Chapter 13: Language Internals and Advanced Optimization](Chapter-13-Language-Internals-and-Advanced-Optimization)
+- [Chapter 14: System Architecture and Design Patterns](Chapter-14-System-Architecture-and-Design-Patterns)
+
+#### Part IV: Portfolio Projects
+- [Chapter 15: Portfolio Project - Building a Professional Web Application](Chapter-15-Portfolio-Project-Building-a-Professional-Web-Application)
+- [Chapter 16: Portfolio Project - Data Analysis Tool](Chapter-16-Portfolio-Project-Data-Analysis-Tool)
+- [Chapter 17: Portfolio Project - Desktop Application](Chapter-17-Portfolio-Project-Desktop-Application)
+
+### Reference
+- [Appendix A: Language Reference](Appendix-A-Language-Reference)
+
+---
