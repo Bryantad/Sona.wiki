@@ -69,7 +69,6 @@ Welcome to the complete **Learning Sona Programming: From First Steps to Mastery
 ### Table of Contents
 
 - [Table of Contents](Table-of-Contents)
-- [Master Guide](Master-Guide)
 
 ### Book Chapters
 
