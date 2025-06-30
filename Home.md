@@ -21,7 +21,10 @@ It merges the accessibility of Python, the modularity of Go, the discipline of R
 - **Core Concepts**
   Syntax overview (`let`, `const`, `func`, control flow), scoping rules, and best practices.
 
-- **🚀 NEW: Performance Guide v0.7.1**
+- **� NEW: Sona→Python Transpiler**
+  [Complete transpiler guide](Transpiler-Guide.md) - Write Sona, execute with Python performance! Features CLI integration, architecture overview, and comprehensive examples.
+
+- **�🚀 NEW: Performance Guide v0.7.1**
   [Performance optimization guide](Performance-Guide-v0.7.1.md) with 650x performance improvements, benchmarking tools, and optimization techniques.
 
 - **🧪 NEW: Experimental Type System**

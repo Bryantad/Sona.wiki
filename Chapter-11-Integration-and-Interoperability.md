@@ -30,14 +30,14 @@ The Modern Application Ecosystem
 
 By the end of this chapter, you will:
 
--   [ ] Build robust REST API clients and servers in Sona
--   [ ] Integrate with multiple database systems (SQL and NoSQL)
--   [ ] Handle authentication and authorization patterns
--   [ ] Implement real-time communication (WebSockets, Server-Sent Events)
--   [ ] Create data pipelines and ETL processes
--   [ ] Build microservices architectures
--   [ ] Implement event-driven systems
--   [ ] Handle cross-platform compatibility issues
+- [ ] Build robust REST API clients and servers in Sona
+- [ ] Integrate with multiple database systems (SQL and NoSQL)
+- [ ] Handle authentication and authorization patterns
+- [ ] Implement real-time communication (WebSockets, Server-Sent Events)
+- [ ] Create data pipelines and ETL processes
+- [ ] Build microservices architectures
+- [ ] Implement event-driven systems
+- [ ] Handle cross-platform compatibility issues
 
 ---
 
@@ -1545,3 +1545,515 @@ In our next chapter, we'll put these integration patterns to work by building a 
 ---
 
 _Remember: Integration is a journey, not a destination. Start simple, measure performance, and gradually add complexity as your application grows. The patterns you've learned here will scale from single-server applications to global distributed systems._
+
+---
+
+## Section 8: Advanced Sona→Python Transpiler Integration
+
+### Bridging Sona and Python Ecosystems
+
+_"The transpiler isn't just a tool—it's a bridge between Sona's elegant syntax and Python's vast ecosystem. This opens up unprecedented integration possibilities."_
+
+### Enterprise Integration Patterns
+
+#### Pattern 1: Hybrid Applications
+
+```sona
+// sona_components/business_logic.sona
+// Core business logic written in clean Sona syntax
+let calculate_customer_score = func(customer) {
+    let base_score = customer.purchase_history * 0.3
+    let loyalty_bonus = customer.years_active * 0.2
+    let engagement_score = customer.interactions * 0.1
+
+    return base_score + loyalty_bonus + engagement_score
+}
+
+let process_order = func(order, customer) {
+    let score = calculate_customer_score(customer)
+    let discount = score > 100 ? 0.1 : 0.0
+
+    return {
+        order_id: order.id,
+        total: order.amount * (1 - discount),
+        customer_score: score,
+        discount_applied: discount
+    }
+}
+```
+
+```python
+# python_integration/main.py
+# Python wrapper that integrates with existing systems
+import pandas as pd
+import numpy as np
+from sqlalchemy import create_engine
+from sona_components.business_logic import calculate_customer_score, process_order
+
+class CustomerAnalytics:
+    def __init__(self, db_connection):
+        self.engine = create_engine(db_connection)
+
+    def bulk_score_customers(self):
+        # Load data with pandas
+        customers = pd.read_sql("SELECT * FROM customers", self.engine)
+
+        # Apply Sona business logic to each row
+        customers['score'] = customers.apply(
+            lambda row: calculate_customer_score(row.to_dict()),
+            axis=1
+        )
+
+        return customers
+
+    def process_order_batch(self, orders_df):
+        results = []
+        for _, order in orders_df.iterrows():
+            customer = self.get_customer(order.customer_id)
+            result = process_order(order.to_dict(), customer)
+            results.append(result)
+
+        return pd.DataFrame(results)
+```
+
+#### Pattern 2: Microservices Integration
+
+```bash
+# Deployment structure
+microservices/
+├── sona-services/
+│   ├── pricing-engine.sona      # Pure Sona business logic
+│   ├── validation-rules.sona    # Business rules
+│   └── calculations.sona        # Mathematical operations
+├── python-services/
+│   ├── api-gateway.py          # FastAPI/Flask endpoints
+│   ├── data-layer.py           # Database interactions
+│   └── integration.py          # Service orchestration
+└── docker/
+    ├── Dockerfile.sona         # Sona service container
+    └── Dockerfile.python       # Python service container
+```
+
+```dockerfile
+# docker/Dockerfile.sona
+FROM python:3.9-slim
+
+# Install Sona
+COPY requirements.txt .
+RUN pip install sona-lang
+
+# Copy and transpile Sona services
+COPY sona-services/ /app/sona/
+WORKDIR /app
+
+# Transpile all Sona files to Python
+RUN sona compile-py sona/pricing-engine.sona --output pricing_engine.py
+RUN sona compile-py sona/validation-rules.sona --output validation_rules.py
+RUN sona compile-py sona/calculations.sona --output calculations.py
+
+# Run as Python service
+CMD ["python", "-c", "from pricing_engine import *; start_service()"]
+```
+
+#### Pattern 3: Data Pipeline Integration
+
+```sona
+// data_processors/etl_logic.sona
+// Business logic for data transformation
+let clean_customer_data = func(raw_data) {
+    // Sona's clean syntax for complex business rules
+    let cleaned = {}
+
+    cleaned.email = raw_data.email.lower().trim()
+    cleaned.phone = standardize_phone(raw_data.phone)
+    cleaned.name = title_case(raw_data.name)
+
+    // Complex validation logic
+    if not is_valid_email(cleaned.email) {
+        cleaned.status = "invalid_email"
+        return cleaned
+    }
+
+    if cleaned.phone.length < 10 {
+        cleaned.status = "invalid_phone"
+        return cleaned
+    }
+
+    cleaned.status = "valid"
+    return cleaned
+}
+
+let aggregate_sales_data = func(sales_records) {
+    let summary = {}
+
+    for record in sales_records {
+        let month = record.date.format("YYYY-MM")
+        if not summary.has_key(month) {
+            summary[month] = {total: 0, count: 0}
+        }
+
+        summary[month].total += record.amount
+        summary[month].count += 1
+    }
+
+    return summary
+}
+```
+
+```python
+# python_pipeline/data_pipeline.py
+import apache_beam as beam
+from apache_beam.options.pipeline_options import PipelineOptions
+from data_processors.etl_logic import clean_customer_data, aggregate_sales_data
+
+class CleanCustomerDataFn(beam.DoFn):
+    def process(self, element):
+        # Use Sona business logic in Apache Beam pipeline
+        cleaned = clean_customer_data(element)
+        yield cleaned
+
+class AggregateSalesFn(beam.DoFn):
+    def process(self, elements):
+        # Use Sona aggregation logic
+        summary = aggregate_sales_data(list(elements))
+        for period, data in summary.items():
+            yield {
+                'period': period,
+                'total_sales': data['total'],
+                'transaction_count': data['count']
+            }
+
+def run_pipeline():
+    pipeline_options = PipelineOptions()
+
+    with beam.Pipeline(options=pipeline_options) as pipeline:
+        (pipeline
+         | 'Read Customer Data' >> beam.io.ReadFromBigQuery(
+             query='SELECT * FROM customers.raw_data')
+         | 'Clean Data' >> beam.ParDo(CleanCustomerDataFn())
+         | 'Write Clean Data' >> beam.io.WriteToBigQuery(
+             'customers.clean_data'))
+
+if __name__ == '__main__':
+    run_pipeline()
+```
+
+### Performance Optimization Patterns
+
+#### Pattern 4: Selective Transpilation
+
+```bash
+# Build script that optimizes based on usage patterns
+#!/bin/bash
+
+echo "Building Sona application with selective transpilation..."
+
+# Transpile performance-critical components
+echo "Transpiling hot paths..."
+sona compile-py src/calculations/performance_critical.sona --output build/calculations.py --validate
+
+# Keep development components as interpreter-based
+echo "Keeping development components interpreted..."
+cp src/development/*.sona build/
+
+# Create hybrid runner
+cat > build/main.py << EOF
+# Hybrid runner - use transpiled code for performance, interpreter for flexibility
+from calculations import *  # Transpiled for speed
+from sona.interpreter import run_code  # Interpreter for dev features
+
+def run_application():
+    # Use transpiled performance-critical code
+    results = perform_heavy_calculations()
+
+    # Use interpreter for flexible business rules
+    with open('development/business_rules.sona', 'r') as f:
+        rules_code = f.read()
+
+    rules_result = run_code(rules_code, {'input_data': results})
+    return rules_result
+
+if __name__ == '__main__':
+    run_application()
+EOF
+
+echo "Build complete!"
+```
+
+### Advanced Integration Scenarios
+
+#### Scenario 1: Legacy System Integration
+
+```sona
+// legacy_bridge.sona
+// Clean interface to legacy systems
+let legacy_customer_lookup = func(customer_id) {
+    // Sona handles the complex business logic
+    let validation_result = validate_customer_id(customer_id)
+    if not validation_result.valid {
+        return {error: validation_result.message}
+    }
+
+    // Transform to legacy format
+    let legacy_request = {
+        CUST_ID: customer_id.upper(),
+        REQ_TYPE: "LOOKUP",
+        FORMAT: "XML_V2"
+    }
+
+    return legacy_request
+}
+
+let parse_legacy_response = func(xml_response) {
+    // Business logic for parsing complex legacy responses
+    let customer = parse_xml(xml_response)
+
+    // Transform to modern format
+    return {
+        id: customer.CUST_ID.lower(),
+        name: format_name(customer.CUST_NAME),
+        email: customer.EMAIL_ADDR,
+        status: normalize_status(customer.STAT_CD)
+    }
+}
+```
+
+```python
+# legacy_integration.py
+import requests
+import xml.etree.ElementTree as ET
+from legacy_bridge import legacy_customer_lookup, parse_legacy_response
+
+class LegacySystemAdapter:
+    def __init__(self, legacy_endpoint):
+        self.endpoint = legacy_endpoint
+
+    def get_customer(self, customer_id):
+        # Use Sona logic to prepare request
+        legacy_request = legacy_customer_lookup(customer_id)
+
+        if 'error' in legacy_request:
+            raise ValueError(legacy_request['error'])
+
+        # Make actual legacy system call
+        response = requests.post(
+            self.endpoint,
+            data=legacy_request,
+            headers={'Content-Type': 'application/xml'}
+        )
+
+        # Use Sona logic to parse response
+        customer_data = parse_legacy_response(response.text)
+        return customer_data
+```
+
+#### Scenario 2: Real-time Analytics Integration
+
+```sona
+// analytics_processors.sona
+// Real-time event processing logic
+let process_user_event = func(event) {
+    let processed = {
+        timestamp: event.timestamp,
+        user_id: event.user_id,
+        event_type: event.type
+    }
+
+    // Complex business rules for different event types
+    if event.type == "purchase" {
+        processed.value = calculate_purchase_value(event.data)
+        processed.category = categorize_purchase(event.data)
+        processed.points_earned = calculate_points(processed.value)
+    } else if event.type == "page_view" {
+        processed.page_category = categorize_page(event.data.url)
+        processed.engagement_score = calculate_engagement(event.data)
+    }
+
+    // Determine if this event triggers alerts
+    processed.alerts = check_alert_conditions(processed)
+
+    return processed
+}
+
+let aggregate_user_session = func(events) {
+    let session_data = {
+        start_time: events[0].timestamp,
+        end_time: events[-1].timestamp,
+        event_count: events.length,
+        total_value: 0,
+        categories: []
+    }
+
+    for event in events {
+        if event.has_key("value") {
+            session_data.total_value += event.value
+        }
+        if event.has_key("category") and not session_data.categories.contains(event.category) {
+            session_data.categories.append(event.category)
+        }
+    }
+
+    session_data.duration = session_data.end_time - session_data.start_time
+    session_data.avg_value_per_event = session_data.total_value / session_data.event_count
+
+    return session_data
+}
+```
+
+```python
+# real_time_analytics.py
+import asyncio
+import aioredis
+from kafka import KafkaConsumer
+from analytics_processors import process_user_event, aggregate_user_session
+
+class RealTimeAnalytics:
+    def __init__(self):
+        self.redis = aioredis.from_url("redis://localhost")
+        self.consumer = KafkaConsumer('user_events')
+
+    async def process_event_stream(self):
+        for message in self.consumer:
+            event_data = json.loads(message.value)
+
+            # Use Sona business logic for event processing
+            processed_event = process_user_event(event_data)
+
+            # Store in Redis for real-time queries
+            await self.redis.hset(
+                f"user:{processed_event['user_id']}:latest",
+                mapping=processed_event
+            )
+
+            # Add to user session buffer
+            session_key = f"session:{processed_event['user_id']}"
+            await self.redis.lpush(session_key, json.dumps(processed_event))
+            await self.redis.expire(session_key, 3600)  # 1 hour session window
+
+            # Check if we should aggregate session data
+            session_length = await self.redis.llen(session_key)
+            if session_length >= 10:  # Aggregate every 10 events
+                session_events = await self.redis.lrange(session_key, 0, -1)
+                events = [json.loads(e) for e in session_events]
+
+                # Use Sona logic for session aggregation
+                session_summary = aggregate_user_session(events)
+
+                # Store aggregated data
+                await self.redis.hset(
+                    f"user:{processed_event['user_id']}:session_summary",
+                    mapping=session_summary
+                )
+
+if __name__ == '__main__':
+    analytics = RealTimeAnalytics()
+    asyncio.run(analytics.process_event_stream())
+```
+
+### Production Deployment Patterns
+
+#### Pattern 5: Container Orchestration
+
+```yaml
+# docker-compose.yml
+version: "3.8"
+services:
+  sona-business-logic:
+    build:
+      context: .
+      dockerfile: Dockerfile.sona
+    volumes:
+      - ./sona-src:/app/sona-src
+    command: |
+      sh -c "
+        sona compile-py sona-src/pricing.sona --output pricing.py &&
+        sona compile-py sona-src/validation.sona --output validation.py &&
+        python -m pricing_service
+      "
+    environment:
+      - TRANSPILE_ON_START=true
+      - VALIDATE_OUTPUT=true
+
+  python-api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    ports:
+      - "8000:8000"
+    depends_on:
+      - sona-business-logic
+    volumes:
+      - transpiled-code:/app/transpiled
+    environment:
+      - SONA_MODULES_PATH=/app/transpiled
+
+volumes:
+  transpiled-code:
+```
+
+#### Pattern 6: CI/CD Integration
+
+```yaml
+# .github/workflows/sona-transpiler.yml
+name: Sona Transpiler Build and Test
+
+on: [push, pull_request]
+
+jobs:
+  transpile-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: "3.9"
+
+      - name: Install Sona
+        run: |
+          pip install sona-lang
+
+      - name: Transpile Sona Code
+        run: |
+          mkdir -p build/transpiled
+          find src -name "*.sona" -exec sona compile-py {} --output build/transpiled/{/.}.py --validate \;
+
+      - name: Test Transpiled Code
+        run: |
+          python -m pytest tests/test_transpiled/ -v
+
+      - name: Performance Benchmark
+        run: |
+          python benchmark/compare_interpreter_vs_transpiler.py
+
+      - name: Upload Transpiled Artifacts
+        uses: actions/upload-artifact@v2
+        with:
+          name: transpiled-python-code
+          path: build/transpiled/
+```
+
+### Best Practices for Production Integration
+
+#### Development Guidelines
+
+1. **Separation of Concerns**: Keep business logic in Sona, integration code in Python
+2. **Testing Strategy**: Test both Sona source and transpiled Python
+3. **Version Control**: Track both source and generated code appropriately
+4. **Documentation**: Document the integration patterns and deployment processes
+
+#### Performance Considerations
+
+1. **Selective Transpilation**: Only transpile performance-critical paths
+2. **Caching**: Cache transpiled code in production environments
+3. **Monitoring**: Monitor both Sona interpreter and Python transpiler performance
+4. **Profiling**: Use Python profiling tools on transpiled code
+
+#### Security Best Practices
+
+1. **Code Review**: Review both Sona source and generated Python
+2. **Dependency Management**: Secure both Sona and Python dependencies
+3. **Validation**: Always validate transpiled code before deployment
+4. **Isolation**: Run transpiled code in appropriate security contexts
