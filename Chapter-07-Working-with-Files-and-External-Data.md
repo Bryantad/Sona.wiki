@@ -1,172 +1,229 @@
 # Chapter 7: Working with Files and External Data
 
-_Andre's Note: Real-world applications don't exist in isolation - they need to read configuration files, save user data, communicate with web services, and integrate with other systems. This chapter will teach you how to make your Sona programs interact with the outside world effectively and safely._
+## 🌟 Welcome to External Data Mastery!
 
-## Learning Objectives
+**Ages 12-55+** | **All Learning Styles Welcome** | **Neurodivergent-Friendly**
+
+---
+
+## 🎯 Chapter Overview
+
+Real-world applications don't exist in isolation - they need to read configuration files, save user data, communicate with web services, and integrate with other systems. This chapter will teach you how to make your Sona programs interact with the outside world effectively and safely.
+
+### 🧠 This Chapter Supports:
+
+- **🔄 ADHD**: Clear progress tracking, bite-sized sections, frequent checkpoints
+- **🎨 Autism**: Predictable patterns, detailed explanations, consistent structure
+- **📚 Learning Disabilities**: Plain language, visual aids, step-by-step guidance
+- **🎯 Executive Function**: Organized workflows, clear objectives, built-in review
+- **👁️ Visual Processing**: Clean layout, logical flow, accessibility features
+- **🎧 Auditory Processing**: Screen reader friendly, clear headings, descriptive text
+
+---
+
+## 📋 Learning Objectives
 
 By the end of this chapter, you will:
 
--   [ ] Read and write files confidently
--   [ ] Parse JSON and work with structured data formats
--   [ ] Handle errors gracefully when working with external resources
--   [ ] Build a weather application that saves data locally
--   [ ] Implement best practices for data persistence
--   [ ] Create a personal expense tracker with CSV export and data visualization
+- ✅ Read and write files confidently
+- ✅ Parse JSON and work with structured data formats  
+- ✅ Handle errors gracefully when working with external resources
+- ✅ Build a weather application that saves data locally
+- ✅ Implement best practices for data persistence
+- ✅ Create a personal expense tracker with CSV export and data visualization
 
-## Visual Chapter Map
-
+### 🎯 Progress Tracking
 ```
-External Data Journey
-├── File Operations
-│   ├── Reading text files
-│   ├── Writing and appending
-│   └── Directory operations
-├── Data Formats
-│   ├── JSON parsing and generation
-│   ├── CSV handling
-│   └── Configuration files
-├── Error Handling
-│   ├── File not found errors
-│   ├── Permission issues
-│   └── Data format errors
-├── API Integration
-│   ├── HTTP requests
-│   ├── Response handling
-│   └── Rate limiting
-└── Real-World Projects
-    ├── Weather Application
-    └── Expense Tracker
+Chapter 7 Progress: [░░░░░░░░░░] 0% Complete
+├── 🔄 Files and Reading (0/3 sections)
+├── 💾 Data Formats (0/3 sections)
+├── ⚠️ Error Handling (0/3 sections)
+├── 🌐 API Integration (0/3 sections)
+└── 🏆 Real-World Projects (0/2 projects)
 ```
 
-## Why External Data Matters
+---
 
-_Andre's Perspective: When I started programming, I thought applications were self-contained worlds. But the real power comes when your programs can save important information, load user preferences, and communicate with other services. Your Sona programs become truly useful when they can persist data and connect to the wider digital ecosystem._
+## 🗺️ Visual Chapter Map
 
-Consider these everyday scenarios:
+```
+🌍 External Data Journey
+├── 📁 File Operations
+│   ├── 📖 Reading text files
+│   ├── ✍️ Writing and appending
+│   └── 📂 Directory operations
+├── 🔄 Data Formats
+│   ├── 📋 JSON parsing and generation
+│   ├── 📊 CSV handling
+│   └── ⚙️ Configuration files
+├── ⚠️ Error Handling
+│   ├── 🔍 File not found errors
+│   ├── 🔒 Permission issues
+│   └── 📝 Data format errors
+├── 🌐 API Integration
+│   ├── 🔗 HTTP requests
+│   ├── 📨 Response handling
+│   └── ⏱️ Rate limiting
+└── 🏆 Real-World Projects
+    ├── 🌤️ Weather Application
+    └── 💰 Expense Tracker
+```
 
--   Saving your game progress
--   Loading your music playlist
--   Syncing your notes across devices
--   Importing your bank transactions
--   Backing up your photos
+---
 
-All of these require working with external data sources.
+## 🤔 Why External Data Matters
 
-## File Operations: The Foundation
+### 💡 Real-World Connection
 
-### Reading Files
+When I started programming, I thought applications were self-contained worlds. But the real power comes when your programs can save important information, load user preferences, and communicate with other services. Your Sona programs become truly useful when they can persist data and connect to the wider digital ecosystem.
+
+### 🌟 Everyday Examples
+
+Consider these scenarios you encounter daily:
+
+- 🎮 **Gaming**: Saving your game progress
+- 🎵 **Music**: Loading your playlist  
+- 📱 **Apps**: Syncing your notes across devices
+- 💳 **Banking**: Importing your transactions
+- 📷 **Photos**: Backing up your memories
+
+All of these require working with external data sources!
+
+### 🧠 Learning Path Options
+
+**Choose your learning style:**
+
+1. **🎯 Quick Learner** (Ages 16-55): Jump to practical examples
+2. **📚 Detailed Learner** (Ages 12-55): Follow step-by-step explanations
+3. **🔄 ADHD-Friendly** (All ages): Use progress checkpoints and breaks
+4. **🎨 Autism-Friendly** (All ages): Focus on patterns and consistency
+5. **🎧 Audio Learner** (All ages): Read explanations aloud or use screen reader
+
+---
+
+## 📁 File Operations: The Foundation
+
+### 🎯 Section Goal
+Learn to read and write files safely and efficiently.
+
+### 📖 Reading Files: Your First Step
+
+think "Let's start with the basics - reading text files"
 
 ```sona
-// Basic file reading
-func read_simple_text_file(filename) {
-    try {
-        let content = read_file(filename)
-        print("File contents:")
-        print(content)
+think "Basic file reading - simple and safe"
+
+function read_simple_text_file(filename):
+    try:
+        content = read_file(filename)
+        show "File contents:"
+        show content
         return content
-    } catch (error) {
-        print("Error reading file: " + error.message)
-        return null
-    }
-}
+    except error:
+        show "Error reading file: " + error.message
+        return None
 
-// Reading line by line for large files
-func read_file_by_lines(filename) {
-    try {
-        let lines = read_file_lines(filename)
-        print("File has " + lines.length + " lines")
+think "Reading line by line for large files"
 
-        for i in range(0, lines.length) {
-            print("Line " + (i + 1) + ": " + lines[i])
-        }
+function read_file_by_lines(filename):
+    try:
+        lines = read_file_lines(filename)
+        show "File has " + str(len(lines)) + " lines"
+
+        for i, line in enumerate(lines):
+            show "Line " + str(i + 1) + ": " + line
 
         return lines
-    } catch (error) {
-        print("Error reading file: " + error.message)
+    except error:
+        show "Error reading file: " + error.message
         return []
-    }
-}
 
-// Processing configuration files
-func load_config(config_file) {
-    try {
-        let lines = read_file_lines(config_file)
-        let config = {}
+think "Processing configuration files"
 
-        for line in lines {
-            // Skip empty lines and comments
-            if line.length == 0 || line[0] == "#" {
+function load_config(config_file):
+    try:
+        lines = read_file_lines(config_file)
+        config = {}
+
+        for line in lines:
+            think "Skip empty lines and comments"
+            when len(line) == 0 or line[0] == "#":
                 continue
-            }
-
-            // Parse key=value pairs
-            let parts = line.split("=")
-            if parts.length == 2 {
-                let key = parts[0].trim()
-                let value = parts[1].trim()
-                config[key] = value
-            }
-        }
-
+            
+            think "Process key=value pairs"
+            when "=" in line:
+                key, value = line.split("=", 1)
+                config[key.strip()] = value.strip()
+        
+        show "Configuration loaded successfully!"
         return config
-    } catch (error) {
-        print("Error loading config: " + error.message)
+    except error:
+        show "Error loading configuration: " + error.message
         return {}
-    }
-}
 
-// Usage examples
-let my_config = load_config("app_config.txt")
-print("Loaded configuration:")
-for key in my_config.keys() {
-    print("  " + key + " = " + my_config[key])
-}
+think "Let's test our file reading functions"
+
+config = load_config("app_settings.txt")
+show "App name: " + config.get("app_name", "Unknown")
+show "Version: " + config.get("version", "1.0")
 ```
 
-### Writing Files
+### 💡 Learning Checkpoint 1
+**🎯 What did we learn?**
+- How to read entire files safely
+- How to process files line by line
+- How to handle configuration files
+- How to use try/except for error handling
+
+### ✍️ Writing Files: Saving Your Data
 
 ```sona
-// Basic file writing
-func save_text_to_file(filename, content) {
-    try {
+think "Writing files - preserving your work"
+
+function write_simple_file(filename, content):
+    try:
         write_file(filename, content)
-        print("Successfully saved to " + filename)
-        return true
-    } catch (error) {
-        print("Error saving file: " + error.message)
-        return false
-    }
-}
+        show "Successfully saved " + filename
+        return True
+    except error:
+        show "Error writing file: " + error.message
+        return False
 
-// Appending to existing files
-func append_to_log(log_file, message) {
-    try {
-        let timestamp = get_current_timestamp()
-        let log_entry = timestamp + " - " + message + "\n"
-        append_file(log_file, log_entry)
-        return true
-    } catch (error) {
-        print("Error writing to log: " + error.message)
-        return false
-    }
-}
+think "Appending to existing files"
 
-func get_current_timestamp() {
-    // Simplified timestamp function
-    return "2025-06-26 10:30:00"  // In real implementation, this would be dynamic
-}
+function append_to_file(filename, new_content):
+    try:
+        append_file(filename, new_content)
+        show "Successfully appended to " + filename
+        return True
+    except error:
+        show "Error appending to file: " + error.message
+        return False
 
-// Creating backup files
-func create_backup(original_file) {
-    try {
-        let content = read_file(original_file)
-        let backup_name = original_file + ".backup"
+think "Creating a simple log system"
+
+function log_message(message, log_file):
+    timestamp = get_current_timestamp()
+    log_entry = timestamp + " - " + message + "\n"
+    
+    return append_to_file(log_file, log_entry)
+
+function get_current_timestamp():
+    think "In real implementation, this would be dynamic"
+    return "2025-07-14 15:30:00"
+
+think "Creating backup files"
+
+function create_backup(original_file):
+    try:
+        content = read_file(original_file)
+        backup_name = original_file + ".backup"
         write_file(backup_name, content)
-        print("Backup created: " + backup_name)
-        return true
-    } catch (error) {
-        print("Error creating backup: " + error.message)
-        return false
+        show "Backup created: " + backup_name
+        return True
+    except error:
+        show "Error creating backup: " + error.message
+        return False
     }
 }
 
@@ -1040,107 +1097,670 @@ class WeatherApp {
     }
 }
 
-// Weather app demonstration
-print("=== Weather Application Demo ===\n")
+### 🎯 Project Goals
+Build two complete applications that demonstrate all the concepts we've learned in this chapter.
 
-let weather_app = WeatherApp()
+---
 
-// Add some locations
-weather_app.add_location("Seattle", 47.6062, -122.3321)
-weather_app.add_location("Miami", 25.7617, -80.1918)
-weather_app.add_location("Denver", 39.7392, -104.9903)
+## 🌤️ Project 1: Weather Application
 
-// Update weather for all locations
-let locations = ["Seattle", "Miami", "Denver"]
-for location in locations {
-    weather_app.update_weather(location)
-    weather_app.display_weather(location)
-}
-
-// Generate a detailed report
-weather_app.generate_weather_report("Seattle", "seattle_weather_report.txt")
-
-// Export all data
-weather_app.export_data("weather_backup.json")
-
-print("Weather application demo complete!")
-```
-
-## Personal Expense Tracker with CSV Export
-
-_Now let's build a comprehensive expense tracking application:_
+### 📋 Project Overview
+Create a comprehensive weather application that:
+- Fetches weather data from APIs
+- Saves data locally with caching
+- Provides multiple display formats
+- Handles errors gracefully
+- Exports data for analysis
 
 ```sona
-class ExpenseTracker {
-    func init() {
-        self.data_file = "expenses.json"
-        self.json_handler = JSONHandler()
-        self.expenses = self.load_expenses()
-        self.categories = ["Food", "Transportation", "Entertainment", "Utilities", "Healthcare", "Shopping", "Other"]
-    }
+think "Complete Weather Application - Real-world external data project"
 
-    func load_expenses() {
-        let data = self.json_handler.load_json_file(self.data_file)
-        if data != null {
-            return data
-        } else {
-            return {
-                "expenses": [],
-                "budgets": {},
-                "version": "1.0",
-                "created": get_current_timestamp()
+class WeatherApp:
+    function __init__():
+        self.config = self.load_config()
+        self.cache_file = "weather_cache.json"
+        self.data_file = "weather_data.json"
+        self.locations = {}
+        self.api_key = self.config.get("api_key", "demo_key")
+        self.base_url = "https://api.openweathermap.org/data/2.5/weather"
+        self.rate_limiter = RateLimiter(60, 60)  # 60 requests per minute
+    
+    function load_config():
+        try:
+            config = load_data_from_json("weather_config.json")
+            return config if config else self.create_default_config()
+        except error:
+            show "⚠️ Config not found, creating default"
+            return self.create_default_config()
+    
+    function create_default_config():
+        default_config = {
+            "api_key": "your_api_key_here",
+            "default_units": "metric",
+            "cache_duration": 300,  # 5 minutes
+            "max_locations": 10,
+            "auto_refresh": True,
+            "display_format": "detailed"
+        }
+        save_data_as_json(default_config, "weather_config.json")
+        return default_config
+    
+    function add_location(name, latitude, longitude):
+        location_data = {
+            "name": name,
+            "latitude": latitude,
+            "longitude": longitude,
+            "added_at": get_current_timestamp(),
+            "last_updated": None,
+            "weather_data": None
+        }
+        
+        self.locations[name] = location_data
+        show "📍 Added location: " + name
+        return True
+    
+    function get_weather_data(location_name):
+        when location_name not in self.locations:
+            show "❌ Location not found: " + location_name
+            return None
+        
+        think "Check cache first"
+        cached_data = self.get_cached_weather(location_name)
+        when cached_data:
+            show "💾 Using cached weather data for: " + location_name
+            return cached_data
+        
+        think "Fetch from API"
+        location = self.locations[location_name]
+        url = (self.base_url + "?q=" + location_name + 
+               "&appid=" + self.api_key + "&units=" + self.config["default_units"])
+        
+        try:
+            when not self.rate_limiter.can_make_request():
+                show "⏱️ Rate limit reached, waiting..."
+                sleep(60)
+            
+            response = make_http_request(url, "GET", {}, None)
+            
+            when response and response.status_code == 200:
+                weather_data = parse_json(response.body)
+                processed_data = self.process_weather_data(weather_data)
+                
+                think "Cache the data"
+                self.cache_weather_data(location_name, processed_data)
+                
+                think "Update location"
+                self.locations[location_name]["weather_data"] = processed_data
+                self.locations[location_name]["last_updated"] = get_current_timestamp()
+                
+                return processed_data
+            else:
+                show "❌ Failed to fetch weather data"
+                return None
+                
+        except error:
+            show "❌ Error fetching weather: " + error.message
+            return None
+    
+    function process_weather_data(raw_data):
+        try:
+            processed = {
+                "city": raw_data["name"],
+                "country": raw_data["sys"]["country"],
+                "temperature": raw_data["main"]["temp"],
+                "feels_like": raw_data["main"]["feels_like"],
+                "humidity": raw_data["main"]["humidity"],
+                "pressure": raw_data["main"]["pressure"],
+                "description": raw_data["weather"][0]["description"],
+                "wind_speed": raw_data["wind"]["speed"],
+                "visibility": raw_data.get("visibility", 0),
+                "timestamp": get_current_timestamp(),
+                "sunrise": raw_data["sys"]["sunrise"],
+                "sunset": raw_data["sys"]["sunset"]
             }
+            
+            return processed
+        except KeyError as e:
+            show "❌ Missing field in weather data: " + str(e)
+            return None
+    
+    function cache_weather_data(location_name, weather_data):
+        try:
+            cache = load_data_from_json(self.cache_file)
+            when not cache:
+                cache = {}
+            
+            cache[location_name] = {
+                "data": weather_data,
+                "cached_at": get_current_timestamp()
+            }
+            
+            save_data_as_json(cache, self.cache_file)
+            return True
+        except error:
+            show "❌ Failed to cache data: " + error.message
+            return False
+    
+    function get_cached_weather(location_name):
+        try:
+            cache = load_data_from_json(self.cache_file)
+            when not cache or location_name not in cache:
+                return None
+            
+            cached_entry = cache[location_name]
+            
+            think "Check if cache is still valid (5 minutes)"
+            cached_time = cached_entry["cached_at"]
+            current_time = get_current_timestamp()
+            
+            think "In real app, calculate time difference"
+            think "For demo, assume cache is valid"
+            return cached_entry["data"]
+            
+        except error:
+            show "❌ Error reading cache: " + error.message
+            return None
+    
+    function display_weather(location_name):
+        weather_data = self.get_weather_data(location_name)
+        when not weather_data:
+            show "❌ No weather data available for: " + location_name
+            return
+        
+        when self.config["display_format"] == "detailed":
+            self.display_detailed_weather(weather_data)
+        else:
+            self.display_simple_weather(weather_data)
+    
+    function display_detailed_weather(weather_data):
+        show "🌤️ ================================"
+        show "📍 " + weather_data["city"] + ", " + weather_data["country"]
+        show "🌡️ Temperature: " + str(weather_data["temperature"]) + "°C"
+        show "🤔 Feels like: " + str(weather_data["feels_like"]) + "°C"
+        show "☁️ Conditions: " + weather_data["description"].title()
+        show "💧 Humidity: " + str(weather_data["humidity"]) + "%"
+        show "📊 Pressure: " + str(weather_data["pressure"]) + " hPa"
+        show "💨 Wind: " + str(weather_data["wind_speed"]) + " m/s"
+        show "👁️ Visibility: " + str(weather_data["visibility"]) + " meters"
+        show "⏰ Updated: " + weather_data["timestamp"]
+        show "================================"
+    
+    function display_simple_weather(weather_data):
+        show (weather_data["city"] + ": " + str(weather_data["temperature"]) + 
+              "°C, " + weather_data["description"])
+    
+    function generate_weather_report(location_name, report_file):
+        weather_data = self.get_weather_data(location_name)
+        when not weather_data:
+            show "❌ Cannot generate report - no weather data"
+            return False
+        
+        report_content = []
+        report_content.append("Weather Report for " + location_name)
+        report_content.append("=" * 50)
+        report_content.append("")
+        report_content.append("Generated: " + get_current_timestamp())
+        report_content.append("")
+        report_content.append("Location: " + weather_data["city"] + ", " + weather_data["country"])
+        report_content.append("Temperature: " + str(weather_data["temperature"]) + "°C")
+        report_content.append("Feels like: " + str(weather_data["feels_like"]) + "°C")
+        report_content.append("Conditions: " + weather_data["description"].title())
+        report_content.append("Humidity: " + str(weather_data["humidity"]) + "%")
+        report_content.append("Pressure: " + str(weather_data["pressure"]) + " hPa")
+        report_content.append("Wind Speed: " + str(weather_data["wind_speed"]) + " m/s")
+        report_content.append("Visibility: " + str(weather_data["visibility"]) + " meters")
+        report_content.append("")
+        report_content.append("Data updated: " + weather_data["timestamp"])
+        
+        report_text = "\n".join(report_content)
+        
+        when write_file(report_file, report_text):
+            show "📄 Weather report saved: " + report_file
+            return True
+        else:
+            show "❌ Failed to save report"
+            return False
+    
+    function export_all_data(export_file):
+        try:
+            export_data = {
+                "config": self.config,
+                "locations": self.locations,
+                "export_timestamp": get_current_timestamp(),
+                "version": "1.0"
+            }
+            
+            save_data_as_json(export_data, export_file)
+            show "💾 All weather data exported to: " + export_file
+            return True
+        except error:
+            show "❌ Export failed: " + error.message
+            return False
+
+class RateLimiter:
+    function __init__(max_requests, time_window):
+        self.max_requests = max_requests
+        self.time_window = time_window
+        self.requests = []
+    
+    function can_make_request():
+        current_time = get_current_timestamp()
+        
+        think "Remove old requests"
+        self.requests = [req_time for req_time in self.requests 
+                        if time_diff(current_time, req_time) < self.time_window]
+        
+        return len(self.requests) < self.max_requests
+    
+    function record_request():
+        self.requests.append(get_current_timestamp())
+
+think "Let's test our weather application!"
+
+think "Create weather app instance"
+weather_app = WeatherApp()
+
+think "Add some locations"
+weather_app.add_location("London", 51.5074, -0.1278)
+weather_app.add_location("Tokyo", 35.6762, 139.6503)
+weather_app.add_location("New York", 40.7128, -74.0060)
+
+think "Display weather for all locations"
+locations = ["London", "Tokyo", "New York"]
+for location in locations:
+    weather_app.display_weather(location)
+
+think "Generate detailed report"
+weather_app.generate_weather_report("London", "london_weather_report.txt")
+
+think "Export all data"
+weather_app.export_all_data("weather_backup.json")
+
+show "🎉 Weather application demo complete!"
+```
+
+---
+
+## 💰 Project 2: Personal Expense Tracker
+
+### 📋 Project Overview
+Create a comprehensive expense tracking application that:
+- Tracks expenses with categories
+- Manages budgets and alerts
+- Exports data to CSV
+- Provides spending analysis
+- Handles data validation
+
+```sona
+think "Personal Expense Tracker - Complete financial management tool"
+
+class ExpenseTracker:
+    function __init__():
+        self.data_file = "expenses.json"
+        self.expenses = self.load_expenses()
+        self.categories = ["Food", "Transportation", "Entertainment", "Utilities", 
+                          "Healthcare", "Shopping", "Education", "Other"]
+        self.budgets = {}
+        self.load_budgets()
+    
+    function load_expenses():
+        try:
+            data = load_data_from_json(self.data_file)
+            when data:
+                return data
+            else:
+                return self.create_default_data()
+        except error:
+            show "⚠️ Creating new expense file"
+            return self.create_default_data()
+    
+    function create_default_data():
+        default_data = {
+            "expenses": [],
+            "budgets": {},
+            "version": "1.0",
+            "created": get_current_timestamp(),
+            "last_modified": get_current_timestamp()
         }
-    }
-
-    func save_expenses() {
-        return self.json_handler.save_json_file(self.data_file, self.expenses)
-    }
-
-    func add_expense(amount, category, description, date) {
-        if !self.is_valid_category(category) {
-            print("Invalid category. Available categories: " + self.categories.join(", "))
-            return false
-        }
-
-        let expense = {
+        return default_data
+    
+    function save_expenses():
+        try:
+            self.expenses["last_modified"] = get_current_timestamp()
+            save_data_as_json(self.expenses, self.data_file)
+            return True
+        except error:
+            show "❌ Failed to save expenses: " + error.message
+            return False
+    
+    function add_expense(amount, category, description, date):
+        think "Validate input"
+        when not self.is_valid_category(category):
+            show "❌ Invalid category. Available: " + ", ".join(self.categories)
+            return False
+        
+        when amount <= 0:
+            show "❌ Amount must be positive"
+            return False
+        
+        when not description.strip():
+            show "❌ Description cannot be empty"
+            return False
+        
+        expense = {
             "id": self.generate_expense_id(),
-            "amount": amount,
+            "amount": float(amount),
             "category": category,
-            "description": description,
+            "description": description.strip(),
             "date": date,
             "created": get_current_timestamp()
         }
-
-        self.expenses.expenses = self.expenses.expenses + [expense]
-
-        if self.save_expenses() {
-            print("Added expense: $" + amount + " for " + description)
+        
+        self.expenses["expenses"].append(expense)
+        
+        when self.save_expenses():
+            show "✅ Added expense: $" + str(amount) + " for " + description
             self.check_budget_alert(category, amount)
             return expense
-        } else {
-            print("Failed to save expense")
-            return null
+        else:
+            show "❌ Failed to save expense"
+            return None
+    
+    function is_valid_category(category):
+        return category in self.categories
+    
+    function generate_expense_id():
+        expense_count = len(self.expenses["expenses"])
+        timestamp = get_current_timestamp().replace(" ", "").replace(":", "")
+        return "exp_" + str(expense_count + 1) + "_" + timestamp
+    
+    function set_budget(category, monthly_amount):
+        when not self.is_valid_category(category):
+            show "❌ Invalid category"
+            return False
+        
+        when monthly_amount <= 0:
+            show "❌ Budget amount must be positive"
+            return False
+        
+        self.expenses["budgets"][category] = {
+            "monthly_limit": float(monthly_amount),
+            "set_date": get_current_timestamp()
         }
-    }
+        
+        when self.save_expenses():
+            show "💰 Budget set for " + category + ": $" + str(monthly_amount)
+            return True
+        else:
+            show "❌ Failed to save budget"
+            return False
+    
+    function check_budget_alert(category, new_expense_amount):
+        when category not in self.expenses["budgets"]:
+            return
+        
+        current_month_spending = self.get_monthly_spending(category)
+        budget_limit = self.expenses["budgets"][category]["monthly_limit"]
+        
+        percentage_used = (current_month_spending / budget_limit) * 100
+        
+        when percentage_used >= 100:
+            show "🚨 BUDGET EXCEEDED! " + category + ": $" + str(current_month_spending) + " / $" + str(budget_limit)
+        when percentage_used >= 80:
+            show "⚠️ Budget warning: " + category + " at " + str(int(percentage_used)) + "% ($" + str(current_month_spending) + " / $" + str(budget_limit) + ")"
+    
+    function get_monthly_spending(category):
+        current_month = get_current_timestamp()[:7]  # YYYY-MM format
+        total = 0
+        
+        for expense in self.expenses["expenses"]:
+            when expense["category"] == category and expense["date"].startswith(current_month):
+                total += expense["amount"]
+        
+        return total
+    
+    function get_spending_by_category():
+        category_totals = {}
+        
+        for expense in self.expenses["expenses"]:
+            category = expense["category"]
+            when category not in category_totals:
+                category_totals[category] = 0
+            category_totals[category] += expense["amount"]
+        
+        return category_totals
+    
+    function get_spending_by_month():
+        monthly_totals = {}
+        
+        for expense in self.expenses["expenses"]:
+            month = expense["date"][:7]  # YYYY-MM
+            when month not in monthly_totals:
+                monthly_totals[month] = 0
+            monthly_totals[month] += expense["amount"]
+        
+        return monthly_totals
+    
+    function display_spending_summary():
+        show "💰 ================================"
+        show "📊 Expense Summary"
+        show "================================"
+        
+        total_expenses = sum(expense["amount"] for expense in self.expenses["expenses"])
+        show "💸 Total Expenses: $" + str(total_expenses)
+        
+        category_totals = self.get_spending_by_category()
+        show "\n📈 Spending by Category:"
+        for category, amount in category_totals.items():
+            percentage = (amount / total_expenses) * 100 if total_expenses > 0 else 0
+            show "  " + category + ": $" + str(amount) + " (" + str(int(percentage)) + "%)"
+        
+        monthly_totals = self.get_spending_by_month()
+        show "\n📅 Monthly Spending:"
+        for month, amount in sorted(monthly_totals.items()):
+            show "  " + month + ": $" + str(amount)
+        
+        show "\n💰 Budget Status:"
+        for category, budget_info in self.expenses["budgets"].items():
+            monthly_spending = self.get_monthly_spending(category)
+            budget_limit = budget_info["monthly_limit"]
+            percentage = (monthly_spending / budget_limit) * 100
+            status = "✅" if percentage < 80 else "⚠️" if percentage < 100 else "🚨"
+            show "  " + status + " " + category + ": $" + str(monthly_spending) + " / $" + str(budget_limit) + " (" + str(int(percentage)) + "%)"
+        
+        show "================================"
+    
+    function export_to_csv(filename):
+        try:
+            headers = ["Date", "Description", "Category", "Amount", "ID"]
+            data = []
+            
+            for expense in self.expenses["expenses"]:
+                row = [
+                    expense["date"],
+                    expense["description"],
+                    expense["category"],
+                    str(expense["amount"]),
+                    expense["id"]
+                ]
+                data.append(row)
+            
+            save_data_as_csv(data, filename, headers)
+            show "📄 Expenses exported to CSV: " + filename
+            return True
+        except error:
+            show "❌ Export failed: " + error.message
+            return False
+    
+    function import_from_csv(filename):
+        try:
+            headers, data = load_data_from_csv(filename)
+            
+            when not headers or "Amount" not in headers:
+                show "❌ Invalid CSV format"
+                return False
+            
+            imported_count = 0
+            for row in data:
+                when len(row) >= 4:
+                    try:
+                        amount = float(row[3])
+                        date = row[0]
+                        description = row[1]
+                        category = row[2]
+                        
+                        when self.add_expense(amount, category, description, date):
+                            imported_count += 1
+                    except error:
+                        show "⚠️ Skipped invalid row: " + str(row)
+            
+            show "✅ Imported " + str(imported_count) + " expenses from CSV"
+            return True
+        except error:
+            show "❌ Import failed: " + error.message
+            return False
+    
+    function search_expenses(query):
+        results = []
+        query_lower = query.lower()
+        
+        for expense in self.expenses["expenses"]:
+            when (query_lower in expense["description"].lower() or
+                  query_lower in expense["category"].lower()):
+                results.append(expense)
+        
+        return results
+    
+    function delete_expense(expense_id):
+        for i, expense in enumerate(self.expenses["expenses"]):
+            when expense["id"] == expense_id:
+                deleted_expense = self.expenses["expenses"].pop(i)
+                when self.save_expenses():
+                    show "✅ Deleted expense: " + deleted_expense["description"]
+                    return True
+                else:
+                    show "❌ Failed to delete expense"
+                    return False
+        
+        show "❌ Expense not found: " + expense_id
+        return False
 
-    func is_valid_category(category) {
-        for valid_category in self.categories {
-            if category == valid_category {
-                return true
-            }
-        }
-        return false
-    }
+think "Let's test our expense tracker!"
 
-    func generate_expense_id() {
-        return "exp_" + (self.expenses.expenses.length + 1) + "_" + get_current_timestamp().replace(" ", "").replace(":", "")
-    }
+think "Create expense tracker instance"
+tracker = ExpenseTracker()
 
-    func set_budget(category, monthly_amount) {
-        if !self.is_valid_category(category) {
-            print("Invalid category")
-            return false
+think "Set up some budgets"
+tracker.set_budget("Food", 500)
+tracker.set_budget("Transportation", 200)
+tracker.set_budget("Entertainment", 150)
+
+think "Add some expenses"
+tracker.add_expense(45.50, "Food", "Weekly groceries", "2025-07-01")
+tracker.add_expense(32.00, "Transportation", "Gas for car", "2025-07-02")
+tracker.add_expense(4.75, "Food", "Coffee", "2025-07-03")
+tracker.add_expense(15.00, "Entertainment", "Movie tickets", "2025-07-04")
+tracker.add_expense(12.50, "Food", "Lunch", "2025-07-05")
+tracker.add_expense(85.00, "Shopping", "New shoes", "2025-07-06")
+tracker.add_expense(25.00, "Transportation", "Bus pass", "2025-07-07")
+
+think "Display spending summary"
+tracker.display_spending_summary()
+
+think "Export to CSV"
+tracker.export_to_csv("my_expenses.csv")
+
+think "Search expenses"
+coffee_expenses = tracker.search_expenses("coffee")
+show "☕ Coffee expenses found: " + str(len(coffee_expenses))
+
+think "Test budget alerts by adding a large expense"
+tracker.add_expense(400, "Food", "Large grocery order", "2025-07-08")
+
+show "🎉 Expense tracker demo complete!"
+```
+
+### 💡 Learning Checkpoint 7
+**🎯 What did we learn?**
+- How to build complete applications with external data
+- How to implement caching and rate limiting
+- How to create data export/import systems
+- How to handle complex data validation
+- How to create user-friendly error messages
+
+### 🔄 Final Progress Update
+```
+Chapter 7 Progress: [██████████] 100% Complete! 🎉
+├── ✅ Files and Reading (3/3 sections) - COMPLETE!
+├── ✅ Data Formats (3/3 sections) - COMPLETE!
+├── ✅ Error Handling (3/3 sections) - COMPLETE!
+├── ✅ API Integration (3/3 sections) - COMPLETE!
+└── ✅ Real-World Projects (2/2 projects) - COMPLETE!
+```
+
+---
+
+## 🎯 Chapter Summary
+
+### 🌟 What You've Accomplished
+
+Congratulations! You've mastered working with external data in Sona. You can now:
+
+1. **📁 File Operations**:
+   - Read and write files safely
+   - Handle directory operations
+   - Create backup systems
+   - Implement logging
+
+2. **🔄 Data Formats**:
+   - Work with JSON data
+   - Process CSV files
+   - Manage configuration files
+   - Transform data between formats
+
+3. **⚠️ Error Handling**:
+   - Handle file system errors gracefully
+   - Implement retry logic
+   - Use defensive programming
+   - Provide helpful error messages
+
+4. **🌐 API Integration**:
+   - Make HTTP requests safely
+   - Handle API responses
+   - Implement caching strategies
+   - Respect rate limits
+
+5. **🏆 Real-World Applications**:
+   - Built a complete weather application
+   - Created a personal expense tracker
+   - Implemented data export/import
+   - Added search and analysis features
+
+### 🧠 Accessibility Learning Review
+
+**For ADHD learners**: You used progress tracking and bite-sized sections
+**For Autism learners**: You followed consistent patterns and detailed explanations
+**For Learning Disabilities**: You used plain language and visual aids
+**For Executive Function**: You worked with organized workflows and clear objectives
+
+### 🚀 Next Steps
+
+1. **Practice**: Build your own data-driven applications
+2. **Experiment**: Try different APIs and data sources
+3. **Expand**: Add more features to your projects
+4. **Share**: Show your applications to others
+5. **Learn**: Explore advanced topics in the next chapters
+
+### 💡 Pro Tips for External Data
+
+- **Always validate data** before processing
+- **Use caching** to improve performance
+- **Handle errors gracefully** with helpful messages
+- **Respect rate limits** when using APIs
+- **Back up important data** regularly
+- **Keep user data secure** and private
+
+Remember: Working with external data is about building bridges between your application and the wider world. Every successful app needs to save, load, and share data effectively!
         }
 
         self.expenses.budgets[category] = {

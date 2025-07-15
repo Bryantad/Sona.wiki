@@ -1,312 +1,623 @@
-# Chapter 12: Concurrency and Parallel Programming
+# Chapter 12: Concurrency and Parallel Programming 🚀
 
-_Mastering Async Operations and Building Responsive, High-Performance Applications_
+## 🎯 Chapter Overview
+**Age Range**: 12-55+ years old  
+**Difficulty**: Intermediate to Advanced  
+**Prerequisites**: Chapters 1-11 completed  
+**Time to Complete**: 3-4 hours
 
----
-
-## Andre's Concurrency Philosophy
-
-_"When I was designing Sona's concurrency model, I spent months studying how other languages handle parallel operations. I wanted to give developers the power to write blazingly fast applications without the complexity that usually comes with concurrent programming. This chapter will teach you to think in parallel and build applications that can handle thousands of operations simultaneously."_
-
-### The Concurrency Mindset
-
-```
-Sequential vs Concurrent Thinking
-┌─────────────────────────────────────────────────────────────┐
-│                    Sequential (Traditional)                 │
-│  Task A → Task B → Task C → Task D                         │
-│  Time: ████████████████████████████████████████████████     │
-├─────────────────────────────────────────────────────────────┤
-│                    Concurrent (Modern)                      │
-│  Task A ████████                                           │
-│  Task B    ████████                                        │
-│  Task C        ████████                                    │
-│  Task D            ████████                                │
-│  Time: ████████████████████                                │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Learning Objectives
-
-By the end of this chapter, you will:
-
--   [ ] Master async/await patterns for non-blocking operations
--   [ ] Build concurrent web servers that handle thousands of requests
--   [ ] Implement worker pools for CPU-intensive tasks
--   [ ] Design thread-safe data structures and communication patterns
--   [ ] Handle synchronization, locks, and race conditions
--   [ ] Build real-time data processing pipelines
--   [ ] Optimize applications for multi-core systems
--   [ ] Debug and profile concurrent applications
+### 🧠 Accessibility Features
+- **ADHD-Friendly**: Clear progress indicators and focused sections
+- **Autism Support**: Structured explanations with consistent patterns
+- **Learning Disabilities**: Multiple explanation formats and visual aids
+- **Executive Function**: Step-by-step guidance with clear checkpoints
+- **Sensory Processing**: Organized layout with clear visual hierarchy
+- **Motor Impairments**: Copy-paste friendly code examples
 
 ---
 
-## Section 1: Foundations of Async Programming
+## 🌟 What You'll Learn Today
 
-### Understanding Sona's Async Model
+Think of concurrency like a busy kitchen during dinner rush:
+- **Sequential cooking**: One chef makes one dish at a time (slow!)
+- **Concurrent cooking**: Multiple chefs work on different dishes simultaneously (fast!)
+
+### 🎉 By the end of this chapter, you'll be able to:
+- ✅ Write programs that do many things at once
+- ✅ Build super-fast applications that don't freeze up
+- ✅ Handle thousands of users at the same time
+- ✅ Make your computer use all its power (not just 1 core!)
+- ✅ Create real-time applications like chat systems
+
+---
+
+## 🧭 Learning Path Options
+
+### 🎮 **For Young Learners (Ages 12-16)**
+Focus on: Basic async patterns, simple examples, gaming applications
+
+### 🎓 **For Students (Ages 17-25)**
+Focus on: Web development, API handling, practical projects
+
+### 💼 **For Professionals (Ages 26-55+)**
+Focus on: Enterprise patterns, performance optimization, scalability
+
+### 🌈 **For Neurodivergent Learners**
+Focus on: Structured explanations, clear examples, consistent patterns
+
+---
+
+## 🧩 Understanding Concurrency: The Simple Way
+
+### 🎭 Real-World Analogy
+Imagine you're at a restaurant:
+
+**Sequential Service (Old Way):**
+```
+👨‍🍳 Chef serves Customer 1 → Customer 2 → Customer 3
+⏱️ Time: 30 minutes total
+😞 Result: Long wait times, unhappy customers
+```
+
+**Concurrent Service (Sona Way):**
+```
+👨‍🍳 Chef 1 serves Customer 1 } Same time!
+👩‍🍳 Chef 2 serves Customer 2 } Same time!
+👨‍🍳 Chef 3 serves Customer 3 } Same time!
+⏱️ Time: 10 minutes total
+😊 Result: Happy customers, efficient service
+```
+
+### 🎯 Chapter Goals
+- **Primary**: Master concurrent programming in Sona
+- **Secondary**: Build responsive, high-performance applications
+- **Bonus**: Understand how modern computers really work
+
+---
+
+## 🚀 Section 1: Foundations of Async Programming
+
+### 🎯 Section Goal
+Learn the basics of asynchronous programming - making your programs do multiple things at once without freezing up!
+
+### 🧠 Why Async Programming Matters
+
+**The Problem**: Traditional programs wait for things to finish
+```
+User clicks "Download File" → Program freezes → User gets frustrated 😤
+```
+
+**The Solution**: Async programming lets programs stay responsive
+```
+User clicks "Download File" → Program continues working → User stays happy 😊
+```
+
+### 🔧 Understanding Sona's Async Model
 
 ```sona
-// Basic async/await patterns in Sona
-async func fetch_user_data(user_id) {
-    // Multiple async operations can run concurrently
-    let user_profile = fetch_user_profile(user_id)
-    let user_posts = fetch_user_posts(user_id)
-    let user_followers = fetch_user_followers(user_id)
+think "Async programming is like having superpowers for your programs"
 
-    // Wait for all operations to complete
-    let results = await all([user_profile, user_posts, user_followers])
-
-    return {
-        "profile": results[0],
-        "posts": results[1],
-        "followers": results[2]
-    }
-}
-
-// Advanced async control flow
-async func process_user_batch(user_ids) {
-    let results = []
-    let errors = []
-
-    // Process users in batches to avoid overwhelming the API
-    let batch_size = 10
-
-    for batch_start in range(0, user_ids.length, batch_size) {
-        let batch_end = min(batch_start + batch_size, user_ids.length)
-        let batch_ids = user_ids[batch_start:batch_end]
-
-        // Process batch concurrently
-        let batch_tasks = batch_ids.map(user_id =>
-            fetch_user_data(user_id).catch(error => {
-                errors.append({"user_id": user_id, "error": error})
-                return null
-            })
-        )
-
-        let batch_results = await all(batch_tasks)
-        results.extend(batch_results.filter(result => result != null))
-
-        // Rate limiting between batches
-        if batch_end < user_ids.length {
-            await sleep(0.1)  // 100ms delay
+function basic_async_example():
+    show "🎯 Learning async programming step by step"
+    
+    think "Example 1: Basic async function"
+    async function fetch_user_data(user_id):
+        show "📡 Fetching user data for ID: " + str(user_id)
+        
+        think "Simulate network delay (like calling a website)"
+        await sleep(1)  # Wait 1 second
+        
+        think "Return some fake user data"
+        return {
+            "id": user_id,
+            "name": "User " + str(user_id),
+            "email": "user" + str(user_id) + "@example.com",
+            "status": "active"
         }
-    }
+    
+    think "Example 2: Multiple async operations working together"
+    async function get_user_dashboard(user_id):
+        show "📊 Building user dashboard..."
+        
+        think "Start all these operations at the same time!"
+        user_profile = fetch_user_profile(user_id)
+        user_posts = fetch_user_posts(user_id)
+        user_followers = fetch_user_followers(user_id)
+        
+        think "Wait for all operations to complete"
+        results = await all([user_profile, user_posts, user_followers])
+        
+        show "✅ Dashboard ready! Got profile, posts, and followers"
+        return {
+            "profile": results[0],
+            "posts": results[1],
+            "followers": results[2]
+        }
+    
+    think "Example 3: Helper functions for the dashboard"
+    async function fetch_user_profile(user_id):
+        await sleep(0.5)  # Simulate API call
+        return {
+            "user_id": user_id,
+            "bio": "I love coding!",
+            "location": "Everywhere",
+            "join_date": "2024-01-01"
+        }
+    
+    async function fetch_user_posts(user_id):
+        await sleep(0.7)  # Simulate API call
+        return [
+            {"id": 1, "title": "My First Post", "likes": 10},
+            {"id": 2, "title": "Learning Sona", "likes": 25},
+            {"id": 3, "title": "Async is Amazing", "likes": 15}
+        ]
+    
+    async function fetch_user_followers(user_id):
+        await sleep(0.3)  # Simulate API call
+        return [
+            {"id": 101, "name": "Alice", "following_since": "2024-02-01"},
+            {"id": 102, "name": "Bob", "following_since": "2024-02-15"},
+            {"id": 103, "name": "Charlie", "following_since": "2024-03-01"}
+        ]
 
+think "Let's test our async functions!"
+show "🧪 Testing async operations..."
+
+async function test_async_basics():
+    show "=== Testing Basic Async Operations ==="
+    
+    think "Test 1: Single async operation"
+    user_data = await fetch_user_data(123)
+    show "👤 User data: " + user_data["name"] + " (" + user_data["email"] + ")"
+    
+    think "Test 2: Multiple operations working together"
+    dashboard = await get_user_dashboard(123)
+    show "📊 Dashboard loaded!"
+    show "  Profile: " + dashboard["profile"]["bio"]
+    show "  Posts: " + str(len(dashboard["posts"])) + " posts found"
+    show "  Followers: " + str(len(dashboard["followers"])) + " followers"
+    
+    show "✅ All async tests completed!"
+
+think "Run the async tests"
+run_async(test_async_basics())
+```
+
+### 🎓 Advanced Async: Processing Many Users
+
+```sona
+think "Let's build a system that can handle lots of users at once"
+
+async function process_user_batch(user_ids):
+    show "⚡ Processing " + str(len(user_ids)) + " users in batches..."
+    
+    results = []
+    errors = []
+    
+    think "Process users in small groups to avoid overwhelming the system"
+    batch_size = 10
+    
+    for batch_start in range(0, len(user_ids), batch_size):
+        batch_end = min(batch_start + batch_size, len(user_ids))
+        batch_ids = user_ids[batch_start:batch_end]
+        
+        show "📦 Processing batch " + str(batch_start // batch_size + 1) + " (" + str(len(batch_ids)) + " users)"
+        
+        think "Process this batch of users at the same time"
+        batch_tasks = []
+        for user_id in batch_ids:
+            task = fetch_user_data(user_id)
+            batch_tasks.append(task)
+        
+        think "Wait for all tasks in this batch to complete"
+        try:
+            batch_results = await all(batch_tasks)
+            results.extend(batch_results)
+            show "✅ Batch completed successfully"
+        except Exception as e:
+            show "❌ Batch failed: " + str(e)
+            errors.append({"batch": batch_start, "error": str(e)})
+        
+        think "Brief pause between batches to be nice to the server"
+        when batch_end < len(user_ids):
+            await sleep(0.1)  # 100ms pause
+    
+    show "🎉 Batch processing complete!"
+    show "  Processed: " + str(len(results)) + " users"
+    show "  Errors: " + str(len(errors)) + " batches failed"
+    
     return {
         "results": results,
         "errors": errors,
-        "processed_count": results.length,
-        "error_count": errors.length
+        "processed_count": len(results),
+        "error_count": len(errors)
     }
-}
+
+think "Let's test batch processing"
+show "🧪 Testing batch processing..."
+
+async function test_batch_processing():
+    think "Create a list of user IDs to process"
+    user_ids = list(range(1, 51))  # Users 1 to 50
+    
+    show "🚀 Starting batch processing for " + str(len(user_ids)) + " users"
+    
+    start_time = time.now()
+    results = await process_user_batch(user_ids)
+    end_time = time.now()
+    
+    processing_time = end_time - start_time
+    
+    show "📊 Batch Processing Results:"
+    show "  Total users: " + str(len(user_ids))
+    show "  Successfully processed: " + str(results["processed_count"])
+    show "  Errors: " + str(results["error_count"])
+    show "  Processing time: " + str(round(processing_time, 2)) + " seconds"
+    show "  Average time per user: " + str(round(processing_time / len(user_ids), 3)) + " seconds"
+    
+    when results["processed_count"] > 0:
+        show "  First user processed: " + results["results"][0]["name"]
+
+think "Run the batch processing test"
+run_async(test_batch_processing())
 ```
 
-### Building a Professional Async Task Manager
+### 💡 Learning Checkpoint 1
+**🎯 What did we just learn?**
+- How to write async functions that don't freeze your program
+- How to run multiple operations at the same time
+- How to process lots of data efficiently in batches
+- How to handle errors gracefully in async code
+
+**🧠 Key Concepts:**
+- `async function` - A function that can pause and resume
+- `await` - Wait for an async operation to complete
+- `all()` - Run multiple async operations together
+- `sleep()` - Pause execution for a specific time
+
+**🎮 For Young Learners:** Think of async like playing a video game where you can do multiple quests at once!
+
+**🎓 For Students:** This is like studying for multiple exams simultaneously instead of one at a time.
+
+**💼 For Professionals:** This is essential for building responsive web applications and APIs.
+
+---
+
+## 🏗️ Section 2: Advanced Async Task Management
+
+### 🎯 Section Goal
+Build a professional task management system that can handle thousands of operations concurrently while keeping everything organized and monitored.
+
+### 🧠 The Challenge: Managing Chaos
+
+Imagine you're running a pizza delivery service:
+- **Without Task Management**: Orders pile up, drivers get confused, customers wait forever
+- **With Task Management**: Orders are organized, drivers get clear instructions, customers are happy
+
+### 🔧 Building a Professional Async Task Manager
 
 ```sona
-// Comprehensive async task management system
-class AsyncTaskManager {
-    running_tasks: {}
-    completed_tasks: {}
-    failed_tasks: {}
-    task_queue: Queue
-    max_concurrent: int
+think "Let's build a system that can handle thousands of tasks like a pro"
 
-    constructor(max_concurrent = 100) {
+class AsyncTaskManager:
+    function __init__(max_concurrent):
         self.running_tasks = {}
         self.completed_tasks = {}
         self.failed_tasks = {}
-        self.task_queue = Queue()
-        self.max_concurrent = max_concurrent
+        self.task_queue = []
+        self.max_concurrent = max_concurrent or 100
         self.current_running = 0
         self.task_counter = 0
-
-        // Start task processor
-        self.start_task_processor()
-    }
-
-    // Submit a task for async execution
-    async submit_task(task_function, args = [], kwargs = {}, metadata = {}) {
+        self.is_processing = False
+        self.stats = {
+            "total_submitted": 0,
+            "total_completed": 0,
+            "total_failed": 0,
+            "average_processing_time": 0.0
+        }
+        
+        show "🏗️ Task Manager initialized - Max concurrent: " + str(self.max_concurrent)
+    
+    function submit_task(task_function, args, metadata):
+        think "Submit a new task for processing"
+        
         self.task_counter += 1
-        let task_id = f"task_{self.task_counter}"
-
-        let task = {
+        task_id = "task_" + str(self.task_counter)
+        
+        task = {
             "id": task_id,
             "function": task_function,
-            "args": args,
-            "kwargs": kwargs,
-            "metadata": metadata,
+            "args": args or [],
+            "metadata": metadata or {},
             "created_at": time.now(),
             "status": "queued",
-            "result": null,
-            "error": null
+            "result": None,
+            "error": None,
+            "start_time": None,
+            "end_time": None
         }
-
-        await self.task_queue.put(task)
-        print(f"Task submitted: {task_id}")
-
+        
+        self.task_queue.append(task)
+        self.stats["total_submitted"] += 1
+        
+        show "📝 Task submitted: " + task_id + " (Queue size: " + str(len(self.task_queue)) + ")"
+        
+        think "Start processing if not already running"
+        when not self.is_processing:
+            self.start_processing()
+        
         return task_id
-    }
-
-    // Get task status and result
-    get_task_status(task_id) {
-        if task_id in self.running_tasks {
+    
+    async function start_processing():
+        think "Start the main task processing loop"
+        
+        when self.is_processing:
+            return  # Already processing
+        
+        self.is_processing = True
+        show "🚀 Task processing started"
+        
+        while len(self.task_queue) > 0 or self.current_running > 0:
+            think "Process tasks while staying under the limit"
+            
+            while len(self.task_queue) > 0 and self.current_running < self.max_concurrent:
+                task = self.task_queue.pop(0)
+                await self.execute_task(task)
+            
+            think "Brief pause to avoid overwhelming the system"
+            await sleep(0.01)  # 10ms pause
+        
+        self.is_processing = False
+        show "🏁 Task processing completed"
+    
+    async function execute_task(task):
+        think "Execute a single task"
+        
+        task_id = task["id"]
+        task["status"] = "running"
+        task["start_time"] = time.now()
+        
+        self.running_tasks[task_id] = task
+        self.current_running += 1
+        
+        show "⚡ Starting task: " + task_id
+        
+        try:
+            think "Call the actual task function"
+            result = await task["function"](*task["args"])
+            
+            think "Task completed successfully"
+            task["result"] = result
+            task["status"] = "completed"
+            task["end_time"] = time.now()
+            
+            self.completed_tasks[task_id] = task
+            self.stats["total_completed"] += 1
+            
+            show "✅ Task completed: " + task_id
+            
+        except Exception as e:
+            think "Task failed with error"
+            task["error"] = str(e)
+            task["status"] = "failed"
+            task["end_time"] = time.now()
+            
+            self.failed_tasks[task_id] = task
+            self.stats["total_failed"] += 1
+            
+            show "❌ Task failed: " + task_id + " - " + str(e)
+        
+        finally:
+            think "Clean up after task completion"
+            when task_id in self.running_tasks:
+                del self.running_tasks[task_id]
+            self.current_running -= 1
+            
+            think "Update average processing time"
+            self.update_processing_stats(task)
+    
+    function update_processing_stats(task):
+        think "Update performance statistics"
+        
+        when task["start_time"] and task["end_time"]:
+            processing_time = task["end_time"] - task["start_time"]
+            
+            think "Calculate running average"
+            total_completed = self.stats["total_completed"]
+            current_average = self.stats["average_processing_time"]
+            
+            new_average = ((current_average * (total_completed - 1)) + processing_time) / total_completed
+            self.stats["average_processing_time"] = new_average
+    
+    function get_task_status(task_id):
+        think "Get the current status of a task"
+        
+        when task_id in self.running_tasks:
             return {
                 "status": "running",
-                "task": self.running_tasks[task_id],
-                "progress": self.get_task_progress(task_id)
+                "task": self.running_tasks[task_id]
             }
-        } else if task_id in self.completed_tasks {
+        
+        when task_id in self.completed_tasks:
             return {
                 "status": "completed",
                 "task": self.completed_tasks[task_id]
             }
-        } else if task_id in self.failed_tasks {
+        
+        when task_id in self.failed_tasks:
             return {
                 "status": "failed",
                 "task": self.failed_tasks[task_id]
             }
-        } else {
-            return {
-                "status": "not_found",
-                "task": null
-            }
-        }
-    }
-
-    // Wait for a specific task to complete
-    async wait_for_task(task_id, timeout = null) {
-        let start_time = time.now()
-
-        while true {
-            let status = self.get_task_status(task_id)
-
-            if status.status in ["completed", "failed"] {
-                return status
-            }
-
-            if timeout and (time.now() - start_time) > timeout {
-                throw TimeoutError(f"Task {task_id} did not complete within {timeout} seconds")
-            }
-
-            await sleep(0.1)  // Check every 100ms
-        }
-    }
-
-    // Main task processing loop
-    async start_task_processor() {
-        while true {
-            try {
-                // Wait for available slot and task
-                while self.current_running >= self.max_concurrent {
-                    await sleep(0.01)
-                }
-
-                let task = await self.task_queue.get()
-                if task {
-                    await self.execute_task(task)
-                }
-
-            } catch (processor_error) {
-                log_error("task_processor_error", {
-                    "error": processor_error.message
-                })
-                await sleep(1)  // Brief pause before retrying
-            }
-        }
-    }
-
-    // Execute individual task
-    async execute_task(task) {
-        task.status = "running"
-        task.started_at = time.now()
-        self.running_tasks[task.id] = task
-        self.current_running += 1
-
-        try {
-            print(f"Executing task: {task.id}")
-
-            // Execute the task function with provided arguments
-            let result = await task.function(*task.args, **task.kwargs)
-
-            // Task completed successfully
-            task.status = "completed"
-            task.result = result
-            task.completed_at = time.now()
-            task.execution_time = task.completed_at - task.started_at
-
-            self.completed_tasks[task.id] = task
-
-            print(f"Task completed: {task.id} in {task.execution_time:.2f}s")
-
-        } catch (task_error) {
-            // Task failed
-            task.status = "failed"
-            task.error = {
-                "message": task_error.message,
-                "type": task_error.constructor.name,
-                "traceback": task_error.traceback
-            }
-            task.failed_at = time.now()
-            task.execution_time = task.failed_at - task.started_at
-
-            self.failed_tasks[task.id] = task
-
-            log_error("task_execution_failed", {
-                "task_id": task.id,
-                "error": task_error.message,
-                "execution_time": task.execution_time
-            })
-
-        } finally {
-            // Cleanup
-            delete self.running_tasks[task.id]
-            self.current_running -= 1
-        }
-    }
-
-    // Get overall statistics
-    get_statistics() {
+        
         return {
-            "running_tasks": self.current_running,
-            "queued_tasks": self.task_queue.size(),
-            "completed_tasks": self.completed_tasks.length,
-            "failed_tasks": self.failed_tasks.length,
-            "max_concurrent": self.max_concurrent,
-            "total_processed": self.completed_tasks.length + self.failed_tasks.length
+            "status": "not_found",
+            "task": None
         }
-    }
-
-    // Submit multiple tasks and wait for all to complete
-    async submit_and_wait_all(task_definitions, timeout = null) {
-        let task_ids = []
-
-        // Submit all tasks
-        for task_def in task_definitions {
-            let task_id = await self.submit_task(
-                task_def.function,
-                task_def.get("args", []),
-                task_def.get("kwargs", {}),
-                task_def.get("metadata", {})
-            )
-            task_ids.append(task_id)
+    
+    async function wait_for_task(task_id, timeout):
+        think "Wait for a specific task to complete"
+        
+        start_time = time.now()
+        
+        while True:
+            status = self.get_task_status(task_id)
+            
+            when status["status"] in ["completed", "failed"]:
+                return status
+            
+            when timeout and (time.now() - start_time) > timeout:
+                raise TimeoutError("Task " + task_id + " did not complete within " + str(timeout) + " seconds")
+            
+            await sleep(0.1)  # Check every 100ms
+    
+    function get_stats():
+        think "Get comprehensive system statistics"
+        
+        return {
+            "submitted": self.stats["total_submitted"],
+            "completed": self.stats["total_completed"],
+            "failed": self.stats["total_failed"],
+            "running": self.current_running,
+            "queued": len(self.task_queue),
+            "success_rate": self.stats["total_completed"] / max(1, self.stats["total_submitted"]) * 100,
+            "average_time": round(self.stats["average_processing_time"], 3)
         }
-
-        // Wait for all tasks to complete
-        let results = []
-        for task_id in task_ids {
-            let status = await self.wait_for_task(task_id, timeout)
-            results.append(status)
+    
+    function get_system_health():
+        think "Get overall system health status"
+        
+        stats = self.get_stats()
+        
+        when stats["success_rate"] >= 95:
+            health = "excellent"
+        elif stats["success_rate"] >= 80:
+            health = "good"
+        elif stats["success_rate"] >= 60:
+            health = "fair"
+        else:
+            health = "poor"
+        
+        return {
+            "health": health,
+            "stats": stats,
+            "recommendations": self.get_recommendations(stats)
         }
+    
+    function get_recommendations(stats):
+        think "Provide performance recommendations"
+        
+        recommendations = []
+        
+        when stats["success_rate"] < 80:
+            recommendations.append("Consider reviewing failed tasks for common issues")
+        
+        when stats["average_time"] > 5.0:
+            recommendations.append("Tasks are taking longer than expected - consider optimization")
+        
+        when stats["queued"] > 100:
+            recommendations.append("Queue is getting large - consider increasing max_concurrent")
+        
+        when len(recommendations) == 0:
+            recommendations.append("System is running optimally!")
+        
+        return recommendations
 
-        return results
-    }
-}
+think "Let's test our task manager with various scenarios"
+show "🧪 Testing Async Task Manager..."
+
+async function test_task_manager():
+    show "=== Testing Professional Task Manager ==="
+    
+    think "Create a task manager that can handle 20 concurrent tasks"
+    task_manager = AsyncTaskManager(max_concurrent=20)
+    
+    think "Test 1: Simple task submission"
+    async function simple_task(task_name, duration):
+        show "🔄 Processing: " + task_name
+        await sleep(duration)
+        return "Task " + task_name + " completed in " + str(duration) + "s"
+    
+    think "Submit several tasks"
+    task_ids = []
+    for i in range(1, 11):
+        task_id = task_manager.submit_task(
+            simple_task,
+            ["Task_" + str(i), random.uniform(0.5, 2.0)],
+            {"priority": "normal", "category": "test"}
+        )
+        task_ids.append(task_id)
+    
+    think "Wait a bit for processing to start"
+    await sleep(1)
+    
+    think "Check system health"
+    health = task_manager.get_system_health()
+    show "🏥 System Health: " + health["health"]
+    show "📊 Stats: " + str(health["stats"]["running"]) + " running, " + str(health["stats"]["queued"]) + " queued"
+    
+    think "Test 2: Wait for specific task completion"
+    first_task_id = task_ids[0]
+    show "⏳ Waiting for task: " + first_task_id
+    
+    try:
+        result = await task_manager.wait_for_task(first_task_id, timeout=10)
+        show "✅ Task result: " + result["task"]["result"]
+    except TimeoutError as e:
+        show "⏰ Task timed out: " + str(e)
+    
+    think "Test 3: Submit a task that will fail"
+    async function failing_task():
+        await sleep(0.5)
+        raise Exception("This task was designed to fail")
+    
+    failing_task_id = task_manager.submit_task(failing_task, [], {"test": "failure"})
+    
+    think "Wait for all tasks to complete"
+    await sleep(5)
+    
+    think "Test 4: Check final statistics"
+    final_stats = task_manager.get_stats()
+    show "📊 Final Statistics:"
+    show "  Total submitted: " + str(final_stats["submitted"])
+    show "  Completed: " + str(final_stats["completed"])
+    show "  Failed: " + str(final_stats["failed"])
+    show "  Success rate: " + str(round(final_stats["success_rate"], 1)) + "%"
+    show "  Average processing time: " + str(final_stats["average_time"]) + "s"
+    
+    think "Test 5: Check system health and recommendations"
+    final_health = task_manager.get_system_health()
+    show "🏥 Final System Health: " + final_health["health"]
+    show "💡 Recommendations:"
+    for recommendation in final_health["recommendations"]:
+        show "  - " + recommendation
+
+think "Run the comprehensive task manager test"
+run_async(test_task_manager())
 ```
+
+### 💡 Learning Checkpoint 2
+**🎯 What did we just learn?**
+- How to build a professional task management system
+- How to handle thousands of concurrent operations safely
+- How to monitor system health and performance
+- How to provide intelligent recommendations for optimization
+
+**🧠 Key Concepts:**
+- **Task Queue**: Organized waiting line for tasks
+- **Concurrent Limits**: Preventing system overload
+- **Performance Monitoring**: Tracking success rates and timing
+- **System Health**: Overall status and recommendations
+
+**🎮 For Young Learners:** Think of this like managing a busy restaurant kitchen with multiple chefs!
+
+**🎓 For Students:** This is like managing group projects with deadlines and progress tracking.
+
+**💼 For Professionals:** This is essential for building scalable production systems.
 
 ---
 
-## Section 2: Worker Pools and CPU-Intensive Tasks
+## Section 3: Worker Pools and CPU-Intensive Tasks
 
 ### Building a Professional Worker Pool
 
@@ -1033,6 +1344,7 @@ class ProducerConsumerSystem {
             }
         } finally {
             print(f"Producer {producer.id} finished")
+        }
     }
 
     // Consumer runner
@@ -1064,6 +1376,7 @@ class ProducerConsumerSystem {
             }
         } finally {
             print(f"Consumer {consumer.id} finished")
+        }
     }
 
     // Get system statistics
@@ -1077,332 +1390,622 @@ class ProducerConsumerSystem {
         }
     }
 }
+
+// Real-world example: Log processing system
+async function demo_log_processing() {
+    show "🚀 Building a real-time log processing system..."
+    
+    let log_system = ProducerConsumerSystem(buffer_size: 1000)
+    
+    // Log file producer
+    async function log_file_producer() {
+        let log_files = ["app.log", "error.log", "access.log"]
+        
+        for log_file in log_files {
+            try {
+                let lines = read_file_lines(log_file)
+                for line in lines {
+                    when line.strip():
+                        return {
+                            "type": "log_entry",
+                            "source": log_file,
+                            "content": line,
+                            "timestamp": time.now()
+                        }
+                }
+            } catch (FileNotFoundError) {
+                show f"⚠️ Log file not found: {log_file}"
+            }
+        }
+        
+        await sleep(1)  // Check for new logs every second
+        return null
+    }
+    
+    // Log processor consumer
+    async function log_processor(log_entry) {
+        when log_entry["type"] == "log_entry":
+            let content = log_entry["content"]
+            
+            // Parse log level
+            let level = "INFO"
+            when "ERROR" in content:
+                level = "ERROR"
+            elif "WARN" in content:
+                level = "WARN"
+            elif "DEBUG" in content:
+                level = "DEBUG"
+            
+            // Extract timestamp and message
+            let parts = content.split(" ", 3)
+            when len(parts) >= 3:
+                let timestamp = parts[0] + " " + parts[1]
+                let message = parts[2]
+                
+                // Store processed log
+                store_processed_log({
+                    "original_source": log_entry["source"],
+                    "level": level,
+                    "timestamp": timestamp,
+                    "message": message,
+                    "processed_at": time.now()
+                })
+                
+                // Alert on errors
+                when level == "ERROR":
+                    send_alert(f"Error found in {log_entry['source']}: {message}")
+    
+    // Set up the system
+    log_system.add_producer(log_file_producer, "log_reader")
+    log_system.add_consumer(log_processor, "log_processor_1")
+    log_system.add_consumer(log_processor, "log_processor_2")
+    
+    // Run for demonstration
+    await log_system.start()
+    
+    // Monitor for 30 seconds
+    for i in range(30):
+        await sleep(1)
+        stats = log_system.get_stats()
+        show f"📊 Processed: {stats['consumed']}, Buffer: {stats['buffer_size']}, Errors: {stats['errors']}"
+    
+    await log_system.stop()
+    show "✅ Log processing system demonstration completed"
+
+// Run the demo
+run_async(demo_log_processing())
 ```
+
+### 💡 Learning Checkpoint 3
+**🎯 What did we just learn?**
+- Thread-safe data structures for concurrent programming
+- Producer-Consumer pattern for efficient data processing
+- Real-world application: Log processing system
+- Performance monitoring and error handling
+
+**🧠 Key Concepts:**
+- **Thread Safety**: Protecting shared data from race conditions
+- **Locks and Conditions**: Coordination mechanisms for threads
+- **Backpressure**: Handling when producers outpace consumers
+- **Graceful Degradation**: Maintaining functionality under load
 
 ---
 
-## Section 4: Real-Time Data Processing
+## 🌊 Section 4: Real-Time Data Streams and Pipelines
 
-### Building a Stream Processing Engine
+### 🎯 Section Goal
+Build professional-grade real-time data processing systems that can handle millions of events per second while maintaining low latency and high reliability.
+
+### 🧠 Understanding Stream Processing
+
+Think of stream processing like a river system:
+- **Data flows** like water through interconnected channels
+- **Processors** are like water mills that transform the flow
+- **Backpressure** prevents flooding downstream
+- **Fault tolerance** ensures continuous flow even when parts fail
+
+### 🔧 Building a High-Performance Stream Engine
 
 ```sona
-// Advanced stream processing system
-class StreamProcessor {
-    input_streams: {}
-    output_streams: {}
-    processors: []
-    is_running: bool
+think "Let's build a stream processing engine that can handle massive data flows"
 
-    constructor() {
+class StreamProcessor:
+    function __init__(name, max_throughput):
+        self.name = name
+        self.max_throughput = max_throughput or 10000  # events per second
         self.input_streams = {}
         self.output_streams = {}
         self.processors = []
-        self.is_running = false
         self.metrics = StreamMetrics()
-    }
-
-    // Register input stream
-    register_input_stream(name, stream_source) {
-        self.input_streams[name] = stream_source
-        print(f"Registered input stream: {name}")
-    }
-
-    // Register output stream
-    register_output_stream(name, stream_sink) {
-        self.output_streams[name] = stream_sink
-        print(f"Registered output stream: {name}")
-    }
-
-    // Add processing stage
-    add_processor(processor_function, input_streams, output_streams, config = {}) {
-        let processor = {
-            "id": generate_processor_id(),
-            "function": processor_function,
+        self.is_running = False
+        self.rate_limiter = RateLimiter(max_throughput)
+        
+        show f"🌊 Stream processor '{name}' initialized - Max throughput: {max_throughput} events/sec"
+    
+    function add_input_stream(name, stream_config):
+        self.input_streams[name] = {
+            "config": stream_config,
+            "buffer": CircularBuffer(stream_config.get("buffer_size", 10000)),
+            "reader": None,
+            "metrics": StreamMetrics()
+        }
+        show f"📥 Added input stream: {name}"
+    
+    function add_output_stream(name, stream_config):
+        self.output_streams[name] = {
+            "config": stream_config,
+            "buffer": CircularBuffer(stream_config.get("buffer_size", 10000)),
+            "writer": None,
+            "metrics": StreamMetrics()
+        }
+        show f"📤 Added output stream: {name}"
+    
+    function add_processor(processor_func, input_streams, output_streams, config):
+        processor = {
+            "id": generate_id(),
+            "function": processor_func,
             "input_streams": input_streams,
             "output_streams": output_streams,
-            "config": config,
-            "metrics": ProcessorMetrics()
+            "config": config or {},
+            "metrics": ProcessorMetrics(),
+            "state": {}
         }
-
+        
         self.processors.append(processor)
-        print(f"Added processor: {processor.id}")
-        return processor.id
-    }
-
-    // Start stream processing
-    async start() {
-        if self.is_running {
+        show f"⚙️ Added processor: {processor['id']}"
+        return processor["id"]
+    
+    async function start():
+        when self.is_running:
             return
-        }
-
-        self.is_running = true
-
-        // Start input streams
-        for stream_name in self.input_streams {
-            let stream = self.input_streams[stream_name]
-            await stream.start()
-        }
-
+        
+        self.is_running = True
+        
+        show f"🚀 Starting stream processor: {self.name}"
+        
+        // Start input stream readers
+        for stream_name, stream_info in self.input_streams.items():
+            stream_info["reader"] = create_task(
+                self.run_input_reader(stream_name, stream_info)
+            )
+        
+        // Start output stream writers
+        for stream_name, stream_info in self.output_streams.items():
+            stream_info["writer"] = create_task(
+                self.run_output_writer(stream_name, stream_info)
+            )
+        
         // Start processors
-        let processor_tasks = []
-        for processor in self.processors {
-            let task = create_task(self.run_processor(processor))
+        processor_tasks = []
+        for processor in self.processors:
+            task = create_task(self.run_processor(processor))
             processor_tasks.append(task)
-        }
-
-        # Start metrics collection
+        
+        // Start metrics collection
         create_task(self.collect_metrics())
-
-        print("Stream processing engine started")
-
-        # Wait for all processors
-        await gather(*processor_tasks)
-    }
-
-    // Stop stream processing
-    async stop() {
-        self.is_running = false
-
-        # Stop input streams
-        for stream_name in self.input_streams {
-            let stream = self.input_streams[stream_name]
-            await stream.stop()
-        }
-
-        print("Stream processing engine stopped")
-    }
-
-    // Run individual processor
-    async run_processor(processor) {
-        while self.is_running {
-            try {
-                # Collect data from input streams
-                let input_data = {}
-                for stream_name in processor.input_streams {
-                    if stream_name in self.input_streams {
-                        let stream = self.input_streams[stream_name]
-                        let data = await stream.get_next_batch(timeout: 1)
-                        if data {
-                            input_data[stream_name] = data
-                }
-
-                if input_data.length == 0 {
-                    continue  # No data available
-                }
-
-                # Process data
-                let start_time = time.now()
-                let results = await processor.function(input_data, processor.config)
-                let processing_time = time.now() - start_time
-
-                # Update metrics
-                processor.metrics.record_processing(processing_time, input_data, results)
-
-                # Send results to output streams
-                if results {
-                    for stream_name in processor.output_streams {
-                        if stream_name in self.output_streams {
-                            let stream = self.output_streams[stream_name]
-                            await stream.send_batch(results.get(stream_name, []))
-                        }
-                }
-
-            } catch (processing_error) {
-                log_error("stream_processor_error", {
-                    "processor_id": processor.id,
-                    "error": processing_error.message
-                })
-                processor.metrics.record_error(processing_error)
-                await sleep(1)  # Brief pause on error
-            }
+        
+        // Start health monitoring
+        create_task(self.monitor_health())
+        
+        show "✅ Stream processor started successfully"
+    
+    async function run_input_reader(stream_name, stream_info):
+        config = stream_info["config"]
+        buffer = stream_info["buffer"]
+        metrics = stream_info["metrics"]
+        
+        try {
+            while self.is_running {
+                // Rate limiting
+                await self.rate_limiter.acquire()
+                
+                // Read data based on stream type
+                data = await self.read_from_source(config)
+                
+                when data:
+                    // Add to buffer
+                    await buffer.put(data)
+                    metrics.record_input(data)
+                else:
+                    await sleep(0.01)  // Brief pause when no data
+                
+        } catch (Exception e) {
+            log_error(f"Input reader error for {stream_name}", e)
+            metrics.record_error(e)
+        } finally {
+            show f"📥 Input reader stopped: {stream_name}"
         }
     }
 
-    # Metrics collection
-    async collect_metrics() {
-        while self.is_running {
-            await sleep(10)  # Collect every 10 seconds
+    async function run_output_writer(stream_name, stream_info):
+        config = stream_info["config"]
+        buffer = stream_info["buffer"]
+        metrics = stream_info["metrics"]
+        
+        try {
+            while self.is_running {
+                // Get data from buffer
+                data = await buffer.get(timeout=1)
+                
+                when data:
+                    // Write to destination
+                    await self.write_to_destination(config, data)
+                    metrics.record_output(data)
+                
+        } catch (BufferEmptyError):
+            continue  // Normal timeout
+        } catch (Exception e) {
+            log_error(f"Output writer error for {stream_name}", e)
+            metrics.record_error(e)
+        } finally {
+            show f"📤 Output writer stopped: {stream_name}"
+        }
+    }
 
-            let overall_metrics = {
+    async function run_processor(processor):
+        try {
+            while self.is_running {
+                // Collect input data
+                input_data = {}
+                for stream_name in processor["input_streams"]:
+                    when stream_name in self.input_streams:
+                        stream_info = self.input_streams[stream_name]
+                        batch = await stream_info["buffer"].get_batch(
+                            max_size=processor["config"].get("batch_size", 100),
+                            timeout=1
+                        )
+                        when batch:
+                            input_data[stream_name] = batch
+                
+                when not input_data:
+                    continue
+                
+                // Process data
+                start_time = time.now()
+                
+                try {
+                    results = await processor["function"](
+                        input_data,
+                        processor["config"],
+                        processor["state"]
+                    )
+                    
+                    processing_time = time.now() - start_time
+                    processor["metrics"].record_processing(processing_time, input_data, results)
+                    
+                    // Route results to output streams
+                    when results:
+                        for stream_name, data in results.items():
+                            when stream_name in self.output_streams:
+                                stream_info = self.output_streams[stream_name]
+                                await stream_info["buffer"].put_batch(data)
+                
+                } catch (Exception pe) {
+                    processor["metrics"].record_error(pe)
+                    log_error(f"Processor error: {processor['id']}", pe)
+                
+        } catch (Exception e) {
+            log_error(f"Processor runner error: {processor['id']}", e)
+        } finally {
+            show f"⚙️ Processor stopped: {processor['id']}"
+        }
+    
+    async function read_from_source(config):
+        source_type = config.get("type")
+        
+        when source_type == "kafka":
+            return await self.read_from_kafka(config)
+        elif source_type == "websocket":
+            return await self.read_from_websocket(config)
+        elif source_type == "database":
+            return await self.read_from_database(config)
+        elif source_type == "file":
+            return await self.read_from_file(config)
+        else:
+            raise ValueError(f"Unknown source type: {source_type}")
+    
+    async function write_to_destination(config, data):
+        dest_type = config.get("type")
+        
+        when dest_type == "kafka":
+            await self.write_to_kafka(config, data)
+        elif dest_type == "websocket":
+            await self.write_to_websocket(config, data)
+        elif dest_type == "database":
+            await self.write_to_database(config, data)
+        elif dest_type == "file":
+            await self.write_to_file(config, data)
+        else:
+            raise ValueError(f"Unknown destination type: {dest_type}")
+    
+    async function collect_metrics():
+        while self.is_running {
+            await sleep(10)  // Collect every 10 seconds
+            
+            // Aggregate metrics from all components
+            overall_metrics = {
                 "timestamp": time.now(),
-                "processors": {}
+                "input_streams": {},
+                "output_streams": {},
+                "processors": {},
+                "system": {
+                    "memory_usage": get_memory_usage(),
+                    "cpu_usage": get_cpu_usage(),
+                    "throughput": self.calculate_throughput()
+                }
             }
-
-            for processor in self.processors {
-                overall_metrics.processors[processor.id] = processor.metrics.get_summary()
-            }
-
-            self.metrics.record_overall_metrics(overall_metrics)
-        }
-    }
+            
+            // Input stream metrics
+            for name, stream_info in self.input_streams.items():
+                overall_metrics["input_streams"][name] = stream_info["metrics"].get_summary()
+            
+            // Output stream metrics
+            for name, stream_info in self.output_streams.items():
+                overall_metrics["output_streams"][name] = stream_info["metrics"].get_summary()
+            
+            // Processor metrics
+            for processor in self.processors:
+                overall_metrics["processors"][processor["id"]] = processor["metrics"].get_summary()
+            
+            self.metrics.record_system_metrics(overall_metrics)
+    
+    async function monitor_health():
+        while self.is_running {
+            await sleep(5)  // Check every 5 seconds
+            
+            // Check for issues
+            issues = []
+            
+            // Check buffer utilization
+            for name, stream_info in self.input_streams.items():
+                utilization = stream_info["buffer"].utilization()
+                when utilization > 0.9:
+                    issues.append(f"Input stream {name} buffer near full: {utilization:.1%}")
+            
+            // Check error rates
+            for processor in self.processors:
+                error_rate = processor["metrics"].get_error_rate()
+                when error_rate > 0.05:  // 5% error rate
+                    issues.append(f"Processor {processor['id']} high error rate: {error_rate:.1%}")
+            
+            // Check throughput
+            current_throughput = self.calculate_throughput()
+            when current_throughput < self.max_throughput * 0.1:  // Below 10% of capacity
+                issues.append(f"Low throughput: {current_throughput:.0f} events/sec")
+            
+            when issues:
+                show "🚨 Health issues detected:"
+                for issue in issues:
+                    show f"  - {issue}"
+            
+            // Auto-scaling recommendations
+            recommendations = self.get_scaling_recommendations()
+            when recommendations:
+                show "💡 Scaling recommendations:"
+                for rec in recommendations:
+                    show f"  - {rec}"
+    
+    function calculate_throughput():
+        # Calculate events per second across all streams
+        total_events = 0
+        time_window = 60  # 1 minute window
+        
+        for stream_info in self.input_streams.values():
+            total_events += stream_info["metrics"].get_events_in_window(time_window)
+        
+        return total_events / time_window
+    
+    function get_scaling_recommendations():
+        recommendations = []
+        
+        # Check if we need more processing power
+        for processor in self.processors:
+            avg_processing_time = processor["metrics"].get_avg_processing_time()
+            when avg_processing_time > 1.0:  # More than 1 second
+                recommendations.append(
+                    f"Consider optimizing processor {processor['id']} - avg processing time: {avg_processing_time:.2f}s"
+                )
+        
+        # Check if buffers are consistently full
+        for name, stream_info in self.input_streams.items():
+            avg_utilization = stream_info["buffer"].avg_utilization()
+            when avg_utilization > 0.8:
+                recommendations.append(
+                    f"Consider increasing buffer size for input stream {name}"
+                )
+        
+        return recommendations
 }
 
-# Stream processing example: Real-time analytics
-class RealTimeAnalytics {
-    stream_processor: StreamProcessor
+// Real-world example: E-commerce analytics pipeline
+think "Let's build a real-time e-commerce analytics system"
 
-    constructor() {
-        self.stream_processor = StreamProcessor()
-        self.setup_streams()
-    }
-
-    setup_streams() {
-        # Input: Web events stream
-        let events_stream = WebEventStream("http://events.example.com/stream")
-        self.stream_processor.register_input_stream("events", events_stream)
-
-        # Input: User data stream
-        let users_stream = DatabaseStream("users", poll_interval: 5)
-        self.stream_processor.register_input_stream("users", users_stream)
-
-        # Output: Analytics dashboard
-        let dashboard_stream = DashboardStream("ws://dashboard.example.com")
-        self.stream_processor.register_output_stream("dashboard", dashboard_stream)
-
-        # Output: Alerting system
-        let alerts_stream = AlertStream("http://alerts.example.com/webhook")
-        self.stream_processor.register_output_stream("alerts", alerts_stream)
-
-        # Processing stages
-        self.stream_processor.add_processor(
-            self.enrich_events,
-            input_streams: ["events", "users"],
-            output_streams: ["enriched_events"]
-        )
-
-        self.stream_processor.add_processor(
-            self.calculate_metrics,
-            input_streams: ["enriched_events"],
-            output_streams: ["dashboard"]
-        )
-
-        self.stream_processor.add_processor(
-            self.detect_anomalies,
-            input_streams: ["enriched_events"],
-            output_streams: ["alerts"]
-        )
-    }
-
+async function demo_ecommerce_analytics() {
+    show "🛒 Building real-time e-commerce analytics pipeline..."
+    
+    # Create stream processor
+    analytics_engine = StreamProcessor("ecommerce_analytics", max_throughput=50000)
+    
+    # Input streams
+    analytics_engine.add_input_stream("user_events", {
+        "type": "kafka",
+        "topic": "user_events",
+        "buffer_size": 10000
+    })
+    
+    analytics_engine.add_input_stream("product_catalog", {
+        "type": "database",
+        "table": "products",
+        "poll_interval": 300,  # 5 minutes
+        "buffer_size": 1000
+    })
+    
+    analytics_engine.add_input_stream("inventory_updates", {
+        "type": "kafka",
+        "topic": "inventory",
+        "buffer_size": 5000
+    })
+    
+    # Output streams
+    analytics_engine.add_output_stream("real_time_dashboard", {
+        "type": "websocket",
+        "endpoint": "ws://dashboard.ecommerce.com",
+        "buffer_size": 1000
+    })
+    
+    analytics_engine.add_output_stream("recommendation_engine", {
+        "type": "kafka",
+        "topic": "recommendations",
+        "buffer_size": 5000
+    })
+    
+    analytics_engine.add_output_stream("inventory_alerts", {
+        "type": "kafka",
+        "topic": "alerts",
+        "buffer_size": 1000
+    })
+    
     # Processing functions
-    async func enrich_events(input_data, config) {
-        let events = input_data.get("events", [])
-        let users = input_data.get("users", [])
-
-        # Create user lookup table
-        let user_lookup = {}
-        for user in users {
-            user_lookup[user.id] = user
+    async function enrich_user_events(input_data, config, state) {
+        user_events = input_data.get("user_events", [])
+        products = input_data.get("product_catalog", [])
+        
+        # Build product lookup
+        product_lookup = {}
+        for product in products:
+            product_lookup[product["id"]] = product
+        
+        # Enrich events
+        enriched_events = []
+        for event in user_events:
+            enriched = {**event}
+            
+            when event.get("product_id") in product_lookup:
+                product = product_lookup[event["product_id"]]
+                enriched.update({
+                    "product_name": product["name"],
+                    "product_category": product["category"],
+                    "product_price": product["price"],
+                    "product_brand": product["brand"]
+                })
+            
+            enriched_events.append(enriched)
+        
+        return {
+            "real_time_dashboard": enriched_events,
+            "recommendation_engine": enriched_events
         }
-
-        # Enrich events with user data
-        let enriched_events = []
-        for event in events {
-            let enriched_event = {**event}
-
-            if event.user_id in user_lookup {
-                let user = user_lookup[event.user_id]
-                enriched_event.user_name = user.name
-                enriched_event.user_segment = user.segment
-                enriched_event.user_created_at = user.created_at
-            }
-
-            enriched_events.append(enriched_event)
-        }
-
-        return {"enriched_events": enriched_events}
     }
-
-    async func calculate_metrics(input_data, config) {
-        let events = input_data.get("enriched_events", [])
-
-        # Calculate various metrics
-        let metrics = {
-            "total_events": events.length,
-            "unique_users": set(event.user_id for event in events).length,
-            "events_by_type": {},
-            "events_by_segment": {},
-            "average_session_duration": 0
+    
+    async function calculate_real_time_metrics(input_data, config, state) {
+        events = input_data.get("real_time_dashboard", [])
+        
+        # Initialize metrics
+        metrics = {
+            "timestamp": time.now(),
+            "total_events": len(events),
+            "revenue": 0,
+            "conversion_rate": 0,
+            "popular_products": {},
+            "user_segments": {},
+            "geographic_distribution": {}
         }
-
-        # Event type breakdown
-        for event in events {
-            let event_type = event.event_type
-            metrics.events_by_type[event_type] = metrics.events_by_type.get(event_type, 0) + 1
-        }
-
-        # User segment breakdown
-        for event in events {
-            let segment = event.get("user_segment", "unknown")
-            metrics.events_by_segment[segment] = metrics.events_by_segment.get(segment, 0) + 1
-        }
-
-        # Session duration calculation
-        let session_durations = []
-        let sessions = group_events_by_session(events)
-        for session in sessions {
-            if session.length > 1 {
-                let duration = session[-1].timestamp - session[0].timestamp
-                session_durations.append(duration)
-            }
-        }
-
-        if session_durations.length > 0 {
-            metrics.average_session_duration = sum(session_durations) / session_durations.length
-        }
-
-        return {"dashboard": [metrics]}
+        
+        # Calculate metrics
+        purchase_events = [e for e in events if e.get("event_type") == "purchase"]
+        view_events = [e for e in events if e.get("event_type") == "view"]
+        
+        # Revenue calculation
+        metrics["revenue"] = sum(
+            event.get("product_price", 0) * event.get("quantity", 1)
+            for event in purchase_events
+        )
+        
+        # Conversion rate
+        when len(view_events) > 0:
+            metrics["conversion_rate"] = len(purchase_events) / len(view_events)
+        
+        # Popular products
+        for event in events:
+            product_id = event.get("product_id")
+            when product_id:
+                metrics["popular_products"][product_id] = \
+                    metrics["popular_products"].get(product_id, 0) + 1
+        
+        # User segments
+        for event in events:
+            segment = event.get("user_segment", "unknown")
+            metrics["user_segments"][segment] = \
+                metrics["user_segments"].get(segment, 0) + 1
+        
+        # Geographic distribution
+        for event in events:
+            country = event.get("user_country", "unknown")
+            metrics["geographic_distribution"][country] = \
+                metrics["geographic_distribution"].get(country, 0) + 1
+        
+        return {"real_time_dashboard": [metrics]}
     }
-
-    async func detect_anomalies(input_data, config) {
-        let events = input_data.get("enriched_events", [])
-        let alerts = []
-
-        # Detect suspicious activity patterns
-        let user_event_counts = {}
-        for event in events {
-            let user_id = event.user_id
-            user_event_counts[user_id] = user_event_counts.get(user_id, 0) + 1
-        }
-
-        # Alert on users with excessive activity
-        for user_id in user_event_counts {
-            if user_event_counts[user_id] > 100 {  # Threshold
+    
+    async function monitor_inventory(input_data, config, state) {
+        inventory_updates = input_data.get("inventory_updates", [])
+        alerts = []
+        
+        for update in inventory_updates:
+            product_id = update.get("product_id")
+            current_stock = update.get("current_stock", 0)
+            min_threshold = update.get("min_threshold", 10)
+            
+            when current_stock <= min_threshold:
                 alerts.append({
-                    "type": "EXCESSIVE_ACTIVITY",
-                    "user_id": user_id,
-                    "event_count": user_event_counts[user_id],
-                    "severity": "HIGH",
+                    "type": "LOW_STOCK",
+                    "product_id": product_id,
+                    "current_stock": current_stock,
+                    "threshold": min_threshold,
+                    "severity": "HIGH" if current_stock == 0 else "MEDIUM",
                     "timestamp": time.now()
                 })
-            }
         }
-
-        # Detect unusual error rates
-        let error_events = events.filter(e => e.event_type == "error")
-        let error_rate = error_events.length / events.length if events.length > 0 else 0
-
-        if error_rate > 0.05 {  # 5% error rate threshold
-            alerts.append({
-                "type": "HIGH_ERROR_RATE",
-                "error_rate": error_rate,
-                "total_events": events.length,
-                "error_events": error_events.length,
-                "severity": "CRITICAL",
-                "timestamp": time.now()
-            })
-        }
-
-        return {"alerts": alerts}
+        
+        return {"inventory_alerts": alerts}
     }
-
-    async start() {
-        await self.stream_processor.start()
-    }
-
-    async stop() {
-        await self.stream_processor.stop()
-    }
+    
+    // Add processors
+    analytics_engine.add_processor(
+        enrich_user_events,
+        input_streams=["user_events", "product_catalog"],
+        output_streams=["real_time_dashboard", "recommendation_engine"],
+        config={"batch_size": 1000}
+    )
+    
+    analytics_engine.add_processor(
+        calculate_real_time_metrics,
+        input_streams=["real_time_dashboard"],
+        output_streams=["real_time_dashboard"],
+        config={"batch_size": 500}
+    )
+    
+    analytics_engine.add_processor(
+        monitor_inventory,
+        input_streams=["inventory_updates"],
+        output_streams=["inventory_alerts"],
+        config={"batch_size": 100}
+    )
+    
+    # Start the analytics engine
+    await analytics_engine.start()
+    
+    show "✅ E-commerce analytics pipeline started successfully"
+    show "📊 Processing user events, calculating metrics, and monitoring inventory..."
+    
+    # Let it run for demonstration
+    await sleep(30)
+    
+    show "🏁 E-commerce analytics demonstration completed"
 }
+
+// Run the demonstration
+run_async(demo_ecommerce_analytics())
 ```
 
 ---

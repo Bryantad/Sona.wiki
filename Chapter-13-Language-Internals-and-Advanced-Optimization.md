@@ -36,18 +36,21 @@ By the end of this chapter, you will:
 
 ---
 
-## 🚀 NEW: Sona v0.7.1 Performance Revolution
+## 🚀 NEW: Sona v0.8.0 Cognitive Accessibility Revolution
 
-### The Great Performance Fix
+### The Neurodivergent-First Programming Revolution
 
-Sona v0.7.1 delivered a **650x performance improvement** that transformed the language from a prototype into a production-ready tool. This section documents the critical fixes and optimizations that made this possible.
+Sona v0.8.0 represents a **paradigm shift in programming language design**, introducing the world's first neurodivergent-first programming architecture. This isn't just about performance—it's about fundamentally reimagining how programming languages can serve all minds.
 
-### Performance Metrics
+### Accessibility-First Architecture
 
 ```
-Sona Performance Comparison
+Sona 0.8.0 Cognitive Features
 ┌─────────────────────────────────────────────────────────────┐
-│  Before v0.7.1: ~10 operations/second (interpreter hanging) │
+│  Traditional Languages: Accessibility added as afterthought │
+│  Sona v0.8.0: Cognitive accessibility built into core design│
+└─────────────────────────────────────────────────────────────┘
+```
 │  After v0.7.1:  ~6,500+ operations/second (production ready)│
 │  Improvement:   650x faster execution                       │
 └─────────────────────────────────────────────────────────────┘
@@ -177,7 +180,7 @@ The performance improvements make Sona suitable for:
 - **Educational use**: Responsive REPL and execution for learning
 - **Performance-critical scripts**: Competitive with other scripting languages
 
-For detailed performance optimization techniques, see our [Performance Guide v0.7.1](Performance-Guide-v0.7.1.md).
+For detailed performance optimization techniques, see our [Performance Guide v0.8.0](Performance-Guide-v0.8.0.md).
 
 ---
 
