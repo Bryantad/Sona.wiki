@@ -1,6 +1,6 @@
 # 🌟 Chapter 1: Why I Created Sona - And Why You'll Love It
 
-_"Programming isn't just about writing code - it's about bringing your ideas to life and solving real problems. Let me show you how Sona makes this journey both powerful and enjoyable for **everyone**, aged 12 to 55+."_
+_"Programming isn't just about writing code - it's about bringing your ideas to life and solving real problems. Let me show you how Sona makes this journey both powerful and enjoyable for **everyone**.
 
 ## Welcome to Your Programming Journey! 👋
 
