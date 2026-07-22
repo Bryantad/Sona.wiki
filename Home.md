@@ -9,7 +9,7 @@ accessibility.
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/github/license/Bryantad/Sona)](https://github.com/Bryantad/Sona/blob/main/LICENSE)
 
-Current release: `0.14.0`
+Current release: `0.15.2`
 
 ## Start Here
 
