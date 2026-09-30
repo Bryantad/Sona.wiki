@@ -1,60 +1,24 @@
-# Sona in VS Code
+# Use Sona in VS Code
 
-The main Sona VS Code extension provides editor support for `.sona` and `.smod`
-files.
+VS Code is optional. The CLI executes programs; the extension adds editor tools.
 
-Marketplace item:
-[Waycoreinc.sona-ai-native-programming](https://marketplace.visualstudio.com/items?itemName=Waycoreinc.sona-ai-native-programming)
+1. Install and version-check the CLI using [Installation](Installation).
+2. Install [Sona from the Marketplace](https://marketplace.visualstudio.com/items?itemName=Waycoreinc.sona-ai-native-programming), or a trusted versioned VSIX if you have one. Check its version separately; this wiki does not establish Marketplace 0.16.0 availability.
+3. Open your practice folder and save `hello.sona`.
+4. Use the Command Palette's **Sona: Run Sona File**. If unavailable, check CLI configuration and installed extension version.
 
-## What It Provides
+## Views have different jobs
 
-- Syntax highlighting for `.sona` and `.smod`.
-- Command Palette actions for common Sona workflows.
-- A **Sona: Run Sona File** command for the active file.
-- Setup and environment information commands.
+The language server supplies diagnostics, completion, hover, local definition lookup, and symbols. Proof Mode Explorer invokes the CLI verifier; it does not verify independently in TypeScript. Sona Runtime refreshes facts; it does not start, approve, cancel, or resume work. Model registration does not mean readiness.
 
-## How to Use
+## Local Guide proposal flow
 
-1. Install Python 3.11 or newer.
-2. Install the Sona CLI:
+Deterministic explanations need no model. Optional local proposals require a trusted workspace, registered intact compatible GGUF, optional llama.cpp dependency, and selected Sona code.
 
-   ```bash
-   python -m pip install sona-lang
-   ```
+Select code → request proposal → validate complete candidate syntax → review diff → explicitly approve → apply to buffer.
 
-3. Open a folder in VS Code.
-4. Create `hello.sona`:
+The one-shot expiring `EDITOR.BUFFER_REPLACE` capability binds document/selection/version and source/candidate/replacement hashes. Changed state, expiry, reuse, or configured Guardian drift can reject application. Uninitialized Guardian is optional; configured Guardian must remain trusted at preparation and consumption.
 
-   ```sona
-   print("Hello, Sona!");
-   ```
+Apply changes the **unsaved editor buffer only**. It does not save, execute, or produce Native Proof. Read the diff after validation: syntax is not semantic correctness. Restricted Mode blocks proposals; trust only reviewed folders.
 
-5. Open the Command Palette and run **Sona: Run Sona File**.
-
-## Useful Commands
-
-| Command | Description |
-| --- | --- |
-| **Sona: Welcome & Setup** | Opens extension onboarding. |
-| **Sona: Run Sona File** | Runs the active Sona file. |
-| **Sona: Check Syntax** | Checks syntax for the active Sona file. |
-| **Sona: Format Code** | Formats Sona code. |
-| **Sona: Start REPL** | Starts an interactive Sona shell. |
-| **Sona: Show System Info** | Shows runtime and extension environment details. |
-
-## Configuration
-
-```json
-{
-  "sona.cli.pythonPath": "python",
-  "sona.cli.timeout": 30000,
-  "sona.userProfile": "neurotypical",
-  "sona.ai.autoSetup": true,
-  "sona.onboarding.showWelcome": true
-}
-```
-
-## Source
-
-The extension source lives in
-[`vscode-extension/`](https://github.com/Bryantad/Sona/tree/main/vscode-extension).
+See [Sona Guide](Sona-Guide), [Local AI](Local-AI), and [Runtime Status](Runtime-Status).

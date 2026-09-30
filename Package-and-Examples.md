@@ -1,55 +1,151 @@
 # Package and Examples
 
-Sona `0.14.0` keeps the installed Python package lean and validates examples
-from the source repository.
+Package manifest reference. The new installed runnable-example catalog is explained in Learning and Examples.
 
-## Package Scope
+[Home](Home) · [Learning Path](Learning-Path) · [Release Status](What-Is-New-in-0.16.0)
 
-Install Sona with:
+Source: [docs/packages/manifest.md](https://github.com/Bryantad/Sona/blob/a3dae3e53dfb32c13e902ba929cca49429e2551d/docs/packages/manifest.md). Pinned to the actual 0.16.0 candidate source.
 
-```bash
-python -m pip install sona-lang
-```
+# Packages in Sona v0.16.0 (local only)
 
-The Python package contains the runtime, CLI, parser, and packaged stdlib needed
-to run Sona programs.
+Sona `0.16.0` does not ship a public package registry. This release hardens
+the existing local-path Sona Package Manager (SPM)
+without adding downloads, publishing, or package signing.
 
-The package does not need to include:
+SPM is also available as a standalone tool repository:
+<https://github.com/Bryantad/Spm>.
 
-- `docs/`
-- `examples/`
-- `tests/`
-- VS Code extension source
-- local reports or build artifacts
-
-## Examples Validation Rule
-
-- Official examples must exist in the source repository.
-- `python tools/run_examples.py` must pass against the repo copy.
-- Examples are not required to exist in installed packages.
-
-## Running Examples from a Source Checkout
-
-Clone the source repository:
+## Commands
 
 ```bash
-git clone https://github.com/Bryantad/Sona.git
-cd Sona
+sona pkg init
+sona pkg add local_name ../local-package
+sona pkg install
+sona pkg lock
+sona pkg verify
+sona pkg list
 ```
 
-Run one example:
+Use `sona pkg install --dev` to include development dependencies. The shorter
+`spm` console command exposes the same parser and transaction engine for
+compatibility; neither command accesses a package registry in 0.15.x.
 
-```bash
-sona run examples/hello.sona
+## Project manifest: `sona.json`
+
+`spm init` creates deterministic, sorted schema-2 JSON and never replaces an
+existing manifest.
+
+```json
+{
+  "dependencies": {
+    "my_pkg": {
+      "path": "../my_pkg",
+      "version": "*"
+    }
+  },
+  "devDependencies": {},
+  "name": "my-project",
+  "sona": {
+    "minVersion": "0.16.0"
+  },
+  "spm": {
+    "modulesDir": ".sona_modules",
+    "schema": 2
+  },
+  "version": "0.16.0"
+}
 ```
 
-Validate all official examples:
+Additional descriptive fields such as author, description, license, keywords,
+and repository are retained by SPM.
 
-```bash
-python tools/run_examples.py
+Dependency names must be dotted Sona identifiers such as `my_pkg` or
+`vendor.tools`. Slashes, backslashes, empty components, and parent traversal are
+rejected.
+
+## Local dependency sources
+
+Dependencies may be regular local files or directories. An explicitly declared
+sibling path such as `../my_pkg` remains supported for local development.
+Absolute local paths are accepted when explicitly configured, although
+`spm add` stores a normalized relative path when the platform permits it.
+
+SPM rejects:
+
+- missing or special-file sources;
+- a source that contains the destination project;
+- installed `.sona_modules` state used as a source;
+- a source reached through a symlink; and
+- any symlink inside a dependency directory.
+
+SPM never downloads or extracts an archive in this release.
+
+## Install location and containment
+
+The default install directory is `.sona_modules/`.
+
+Import resolution prefers:
+
+- `.sona_modules/<name>.smod`; and
+- `.sona_modules/<name>/__init__.smod`.
+
+`spm.modulesDir` must be a relative, project-contained path. Absolute paths,
+dot/parent components, drive paths, and existing symlink components are
+rejected. Every derived package, staging, backup, modules, and lock destination
+is checked against the resolved project boundary.
+
+## Atomic installation
+
+`spm install` processes the complete dependency set as one transaction:
+
+```text
+resolve -> validate -> stage -> verify -> atomic commit
 ```
 
-## README Constraint
+All sources and declared integrity values are validated before live package
+state changes. Packages are copied to a unique project-local staging tree and
+hashed there. SPM then atomically replaces the modules tree and dependency lock.
+If either commit fails, the previous modules and lock state are restored. A bad
+dependency never leaves earlier dependencies partially installed.
 
-Public README and quickstart paths must use local-file examples for first run.
-They must not assume that an installed package includes repository examples.
+SPM refuses to overwrite overlapping package targets such as separate
+`package` and `package.child` directory dependencies.
+
+## Deterministic dependency lock
+
+New installs and `spm lock` write deterministic `sona.lock.json` schema 2:
+
+```json
+{
+  "includeDev": false,
+  "integrityAlgorithm": "sha256-tree-v2",
+  "packages": {
+    "my_pkg": {
+      "installKind": "package-dir",
+      "integrity": "sha256-...",
+      "path": "../my_pkg",
+      "sourceType": "directory",
+      "version": "*"
+    }
+  },
+  "schema": 2
+}
+```
+
+The lock contains no generation or installation timestamps. Equivalent
+manifest/source state produces identical bytes. `sha256-tree-v2` frames file
+paths, sizes, and bytes deterministically and uses POSIX separators in package
+metadata.
+
+`spm verify` is read-only. It checks lock structure, manifest package-set
+agreement, package presence, symlink safety, and installed content integrity.
+Existing schema-1 dependency locks remain verifiable with their legacy
+integrity algorithm, but all new writes use schema 2.
+
+## Trust limits
+
+Dependency hashes establish deterministic local content identity and tamper
+detection after locking. They do not authenticate an author, signer, registry,
+or machine. SPM does not add package data to the frozen Proof Mode schema-1
+receipt. A future provenance design may associate deterministic package
+identities with Proof Mode evidence without changing the claims of this release.

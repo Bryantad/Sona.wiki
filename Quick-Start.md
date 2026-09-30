@@ -1,131 +1,70 @@
-# Sona Quick Start
+# Your first Sona program
 
-This guide gets a new developer from install to a working `.sona` program in
-5-10 minutes.
+**Goal:** write a text file, run it, and understand the output. Complete [Installation](Installation) first and use that environment's CLI.
 
-Estimated time: 5-10 minutes.
+## 1. Create a practice file
 
-Documentation truth rule: if this page and runtime behavior disagree, runtime
-behavior wins and this page must be corrected.
+Open a new practice folder in your editor and terminal. Save plain text as `hello.sona`:
 
-## 1. Install Sona
-
-Use Python 3.11 or newer.
-
-```bash
-python -m pip install sona-lang
+```sona
+print("Hello, Sona!");
 ```
 
-Check the CLI:
+`print` displays a value. Parentheses contain the value passed to it. Quotes mark text, called a string. The semicolon ends the statement. The `.sona` extension identifies Sona source. Make sure the editor did not save `hello.sona.txt`.
 
-```bash
-sona --version
-```
-
-Expected output shape:
-
-```text
-Sona 0.14.0
-```
-
-## 2. Create `hello.sona`
-
-Bash or macOS/Linux shell:
-
-```bash
-echo 'print("Hello, Sona!")' > hello.sona
-```
-
-Windows PowerShell:
+You can also create the file in PowerShell:
 
 ```powershell
-'print("Hello, Sona!")' | Out-File -Encoding utf8 hello.sona
+'print("Hello, Sona!");' | Set-Content -Encoding ascii hello.sona
 ```
 
-## 3. Run the file
-
-Run it with either CLI form:
+macOS/Linux:
 
 ```bash
+printf '%s\n' 'print("Hello, Sona!");' > hello.sona
+```
+
+## 2. Check and run
+
+```bash
+sona check hello.sona
 sona run hello.sona
 ```
 
-or:
-
-```bash
-sona hello.sona
-```
-
-Expected output:
+`check` checks syntax; it does not establish that your result is correct. `run` executes. Expected program output:
 
 ```text
 Hello, Sona!
 ```
 
-## 4. Use one stdlib module
+If the file is not found, move the terminal to its folder or supply its path. If `sona` is not found, use the explicit environment launcher from Installation.
 
-Create `math_demo.sona`:
+## 3. Change one thing
 
-```sona
-import math;
+Change the quoted message, save, and run again. The editor buffer is the text being edited; the CLI reads the saved file. You have now edited and executed your own program.
 
-let total = math.add(2, 3);
-print("2 + 3 = " + total);
-```
+## 4. Store and calculate
 
-Run it:
-
-```bash
-sona run math_demo.sona
-```
-
-## 5. Fix a simple error
-
-Create this broken file:
+Replace the file contents:
 
 ```sona
-print(total);
+let apples = 4;
+let oranges = 3;
+let total = apples + oranges;
+print("Total fruit: " + total);
 ```
 
-Run it:
+Expected: `Total fruit: 7`. `let` names a value. The first `+` adds numbers; the second joins text with the total for display. Statements run in order. Change `apples` to `10`, predict the answer, then run again: `Total fruit: 13`.
+
+## 5. Built-in practice
 
 ```bash
-sona run broken.sona
+sona examples
+sona examples run variables
+sona learn variables
+sona learn run variables --no-profile
 ```
 
-Sona should print a short diagnostic. The important part is the hint: define the
-value before using it. See [Diagnostics](Diagnostics) for the full error output
-contract.
+The commands list examples, run checked practice, explain a concept, and explicitly run its lesson. `--no-profile` avoids learning-profile reads/writes. No model or Native Core is required. Ordinary execution is not Proof Mode evidence.
 
-Corrected version:
-
-```sona
-let total = 5;
-print(total);
-```
-
-## 6. Source-checkout examples
-
-Official examples are source-repository examples. They are validated by release
-tests, but installed packages are not required to include them.
-
-From a source checkout:
-
-```bash
-sona run examples/hello.sona
-```
-
-To validate the full official example suite:
-
-```bash
-python tools/run_examples.py
-```
-
-## CLI behavior contract
-
-- `sona --version` prints one line.
-- `sona --help` is grouped and human-readable.
-- `sona` with no arguments prints help to stderr and exits `1`.
-- CLI errors print to stderr.
-- CLI errors exit with a nonzero code.
-- Stack traces are hidden unless explicitly requested.
+**Next:** [Language Tutorial](Language-Tutorial), or [Learning Path](Learning-Path) for a slower route.

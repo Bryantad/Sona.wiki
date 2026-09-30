@@ -1,12 +1,21 @@
+# Language Reference
+
+Look up syntax after the tutorial. Compatibility language support and Native execution support are separate contracts.
+
+[Home](Home) · [Learning Path](Learning-Path) · [Release Status](What-Is-New-in-0.16.0)
+
+Source: [docs/LANGUAGE_REFERENCE.md](https://github.com/Bryantad/Sona/blob/a3dae3e53dfb32c13e902ba929cca49429e2551d/docs/LANGUAGE_REFERENCE.md). Pinned to the actual 0.16.0 candidate source.
+
 # Sona Language Reference
 
-This page describes stable behavior available in Sona `0.14.0`. It does not
-describe planned behavior.
+This document describes stable behavior available in Sona `0.16.0`.
+It does not describe planned behavior.
 
 Documentation truth rule: if this reference and runtime behavior disagree,
-runtime behavior wins and this page must be corrected.
+runtime behavior wins and this document must be corrected before release.
 
-For CLI error output, see [Diagnostics](Diagnostics).
+For CLI error output, see the
+[`v0.14 diagnostics guide`](https://github.com/Bryantad/Sona/blob/a3dae3e53dfb32c13e902ba929cca49429e2551d/docs/errors/v0.14-diagnostics.md).
 
 ## Comments
 
@@ -96,13 +105,15 @@ while count > 0 {
 
 Use `import module_name;` and call module functions with dot syntax.
 
-```sona
+```sona runnable
 import string;
 
 print(string.upper("sona"));
 ```
 
 ## Operators
+
+Stable operators include:
 
 | Category | Operators |
 | --- | --- |
@@ -122,7 +133,7 @@ print(string.upper("sona"));
 Some stdlib modules are implemented through runtime-backed `.smod` contracts.
 The user-facing import shape is still normal Sona module usage:
 
-```sona
+```sona runnable
 import math;
 
 print(math.sqrt(16));

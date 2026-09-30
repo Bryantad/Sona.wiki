@@ -1,9 +1,17 @@
-# Sona Diagnostics
+# Diagnostics
 
-This page is the canonical user-facing diagnostics contract for Sona `0.14.0`.
+A diagnostic explains a problem. The historical filename identifies the contract origin, not your installed Sona version. Use Sona Guide for plain-language explanations.
+
+[Home](Home) · [Learning Path](Learning-Path) · [Release Status](What-Is-New-in-0.16.0)
+
+Source: [docs/errors/v0.14-diagnostics.md](https://github.com/Bryantad/Sona/blob/a3dae3e53dfb32c13e902ba929cca49429e2551d/docs/errors/v0.14-diagnostics.md). Pinned to the actual 0.16.0 candidate source.
+
+# Sona v0.14 Diagnostics Guide
+
+This page is the canonical user-facing diagnostics contract for Sona `0.16.0`.
 
 Documentation truth rule: if this page and runtime behavior disagree, runtime
-behavior wins and this page must be corrected.
+behavior wins and this page must be corrected before release.
 
 ## Output Contract
 
@@ -53,6 +61,12 @@ SonaFileError: file not found: missing.sona
   hint: check the path and run the command again.
 ```
 
+Fix:
+
+```bash
+sona run hello.sona
+```
+
 ### Syntax Error
 
 Broken code:
@@ -67,6 +81,12 @@ Shape:
 SonaSyntaxError: ...
   at syntax.sona:1: print("missing close);
   hint: check punctuation, quotes, and balanced brackets.
+```
+
+Fix:
+
+```sona
+print("missing close");
 ```
 
 ### Undefined Name
@@ -84,6 +104,13 @@ SonaNameError: ...
   hint: declare it with let before using it.
 ```
 
+Fix:
+
+```sona
+let total = 5;
+print(total);
+```
+
 ### Import Typo
 
 Broken code:
@@ -97,6 +124,13 @@ Shape:
 ```text
 SonaImportError: module 'mathh' not found
   hint: did you mean 'math'?
+```
+
+Fix:
+
+```sona
+import math;
+print(math.add(2, 3));
 ```
 
 If no close match exists, Sona prints:
@@ -118,6 +152,13 @@ Shape:
 ```text
 SonaTypeError: ...
   hint: check the value and arguments used in this call.
+```
+
+Fix by combining compatible values:
+
+```sona
+let total = 1 + 2;
+print(total);
 ```
 
 ### Runtime Error
@@ -147,5 +188,12 @@ Shape:
 
 ```text
 SonaUsageError: ...
-  hint: run sona --help for usage.
+  hint: use 'sona --help' for available commands.
 ```
+
+## First Debugging Steps
+
+1. Read the first `SonaXError:` line.
+2. Follow the `hint:` line.
+3. Check the `at ...` line for file and source context.
+4. Rerun with `--errors=both` only if you need the traceback.
