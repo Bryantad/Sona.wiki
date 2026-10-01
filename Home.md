@@ -1,12 +1,12 @@
-# Welcome to Sona 0.16.0
+# Welcome to Sona
 
 You belong here whether this is your first program or your next language. You do not need to know AI, Rust, or security to begin. Start with one small program, see what it does, and build from there. Needing a definition or another example is part of learning.
 
 **Sona is a programming language for readable programs and local automation, with optional tools for learning, AI assistance, recoverable work, and execution evidence.** A program is a set of instructions you write in a text file. Sona reads those instructions and carries them out.
 
-This wiki covers **0.16.0 — Trusted Intelligent Runtime**: “Your model. Your workflows. Your rules.” Local model use, recovery decisions, and approval boundaries are explicit. This does not imply universal sandboxing or correct AI results.
+This wiki is your guide to **Sona as a whole, from its early 0.2 beginnings through the current language and tools**. It brings together the language fundamentals, standard library, accessibility features, editor support, AI assistance, automation, and trust tools. You can begin with the basics and return for deeper topics as you need them.
 
-> **September 30, 2026 checkpoint:** GitHub marks v0.16.0 latest, but its tag contains source declaring 0.15.5. The default `0.16.0` branch contains the actual 0.16.0 candidate. No release assets were attached when checked. The notes describe incomplete integrated and cross-platform certification. Start with [Installation](Installation) for exact source, and [Release Status](What-Is-New-in-0.16.0) for the distinction.
+The current GitHub development version is **0.16.0**. Tutorials and reference pages teach current behavior; [Sona History](Sona-History) explains earlier releases and how to read older examples. Version-specific changes belong in [What's New in 0.16.0](What-Is-New-in-0.16.0), rather than defining the scope of this wiki.
 
 ## Choose a starting point
 
@@ -26,6 +26,8 @@ This wiki covers **0.16.0 — Trusted Intelligent Runtime**: “Your model. Your
 The first lessons use the Python compatibility runtime: no model, API key, Native Core, Guardian setup, or VS Code is required. Native Core is a separate Rust executable for supported Native programs and Proof Mode. Local AI needs an optional inference dependency and a compatible model you supply. Learn the language before adding either if you prefer.
 
 ## Explore the wiki
+
+For the language’s evolution since 0.2, visit [Sona History](Sona-History). For current setup, use [Installation](Installation).
 
 - **Learn:** [Quick Start](Quick-Start), [Learning Path](Learning-Path), [Language Tutorial](Language-Tutorial), [Glossary](Glossary), [Accessibility](Accessibility).
 - **Look things up:** [Language Reference](Language-Reference), [Standard Library](Standard-Library), [Filesystem](Filesystem), [HTTP](HTTP), [Data and JSON](Data-and-JSON), [Date and Time](Date-and-Time), [Input](Input), [Runtime Capabilities](Runtime-Capabilities).

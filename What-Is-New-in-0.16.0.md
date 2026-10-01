@@ -1,6 +1,8 @@
 # What changed in 0.16.0?
 
-**Checkpoint: September 30, 2026.** [GitHub release](https://github.com/Bryantad/Sona/releases/tag/v0.16.0) is marked latest, but its notes describe a candidate with incomplete certification. The tag points to `1f5a43e7a5ca32dd9bfca80239be04a01f9c13a9`, whose package declares 0.15.5. This wiki uses actual 0.16.0 source at `a3dae3e53dfb32c13e902ba929cca49429e2551d`, on the default `0.16.0` branch. No assets were attached when checked. This documentation update does not repair the tag or certify the runtime.
+**Current GitHub source, checked October 1, 2026:** the default `0.16.0` branch declares Sona 0.16.0 at `a3dae3e53dfb32c13e902ba929cca49429e2551d`. This page describes that version’s additions. The wiki itself covers the broader language and its history from 0.2 onward; see [Sona History](Sona-History).
+
+For installation, use [Installation](Installation), which distinguishes current source, release tags, packages, and Native artifacts. The [published release notes](https://github.com/Bryantad/Sona/releases/tag/v0.16.0) still describe a candidate with incomplete certification.
 
 ## For newcomers
 

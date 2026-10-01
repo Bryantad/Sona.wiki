@@ -1,3 +1,3 @@
-[Home](Home) · [Learning Path](Learning-Path) · [Glossary](Glossary) · [Troubleshooting](Troubleshooting)
+[Home](Home) · [Learning Path](Learning-Path) · [Sona History](Sona-History) · [Glossary](Glossary) · [Troubleshooting](Troubleshooting)
 
-0.16.0 candidate source: `a3dae3e53dfb32c13e902ba929cca49429e2551d` · availability checkpoint: September 30, 2026.
+Sona language and tools · history from 0.2 onward · current references cover 0.16.0.

@@ -1,6 +1,7 @@
-# Sona 0.16.0
+# Sona Wiki
 
 - [Home](Home)
+- [Sona History — from 0.2 onward](Sona-History)
 - [What Is New in 0.16.0](What-Is-New-in-0.16.0)
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
@@ -11,7 +12,6 @@
 - [Language Reference](Language-Reference)
 - [Standard Library](Standard-Library)
 - [Diagnostics](Diagnostics)
-- [Learning and Examples](Learning-and-Examples)
 - [Sona Guide](Sona-Guide)
 - [Native Command Selection](Native-Command-Selection)
 - [Proof Mode](Proof-Mode)
